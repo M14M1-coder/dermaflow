@@ -45,7 +45,7 @@ export default function LoginPage() {
             />
             <div className="absolute inset-0 bg-black/50" />
         </div>
-      <Card className="w-full max-w-sm z-10 bg-card/90 backdrop-blur-sm">
+      <Card className="w-full max-w-sm z-10 bg-card/90 backdrop-blur-sm border-2 border-black">
         <CardHeader className="text-center">
             <div className="flex justify-center items-center mb-4">
                  <Leaf className="h-8 w-8 text-primary" />
