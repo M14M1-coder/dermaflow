@@ -31,40 +31,41 @@ const findImage = (id: string) => {
 export const modules: Module[] = [
   {
     id: '1',
-    title: 'Módulo 1 – Limpeza e Desintoxicação',
-    description: 'Elimine toxinas internas e prepare a pele.',
+    title: 'Módulo 1 – Desafio Detox de 30 Dias',
+    description: 'Um plano diário para desintoxicar o corpo e acalmar a pele.',
     image: findImage('module-1'),
     levels: [
       {
         id: '1-1',
-        title: 'Nível 1: Fundamentos da desintoxicação natural',
-        description: 'Entenda os princípios para limpar seu corpo de dentro para fora.',
+        title: 'Semana 1: A Preparação',
+        description: 'Prepare seu corpo e mente para a jornada de desintoxicação.',
         content: [
-            { type: 'text', value: 'A desintoxicação é o primeiro passo para uma pele livre de acne. Consiste em eliminar toxinas que sobrecarregam o organismo e se manifestam na pele. Vamos focar em hidratação, alimentação limpa e chás depurativos.'},
-            { type: 'checklist', value: 'Beba 2L de água por dia; Elimine açúcar refinado; Consuma 1 suco verde pela manhã.'}
+            { type: 'text', value: 'O objetivo desta semana é reduzir gradualmente os alimentos inflamatórios e aumentar a hidratação.'},
+            { type: 'checklist', value: 'Dia 1-2: Beba 2L de água/dia. Dia 3-4: Elimine açúcar refinado. Dia 5-7: Consuma 1 suco verde pela manhã e corte laticínios.'}
         ],
       },
       {
         id: '1-2',
-        title: 'Nível 2: Receitas naturais',
-        description: 'Chás, sucos e alimentos anti-inflamatórios para sua jornada.',
+        title: 'Semana 2: A Limpeza Profunda',
+        description: 'Intensifique a desintoxicação com chás e alimentação focada.',
         content: [
-             { type: 'text', value: 'Suco Verde Detox: Maçã, couve, gengibre e limão. Chá de Dente-de-Leão: Excelente para o fígado. Salada Colorida: Mix de folhas verdes, beterraba e cenoura.'},
+             { type: 'text', value: 'Introduza chás depurativos e foque em alimentos que ajudam o fígado.'},
+             { type: 'checklist', value: 'Diariamente: 2L de água, suco verde. Adicione chá de dente-de-leão 1x/dia e consuma vegetais crucíferos (brócolis, couve-flor).'}
         ],
       },
       {
         id: '1-3',
-        title: 'Nível 3: Plano de 7 dias de detox guiado',
-        description: 'Um desafio para resetar seu organismo.',
+        title: 'Semana 3-4: Reequilíbrio e Nutrição',
+        description: 'Nutra seu corpo para fortalecer a pele de dentro para fora.',
         content: [
-            { type: 'challenge', value: 'Siga o plano de refeições e hábitos por 7 dias. Use os lembretes para não se esquecer!'}
+            { type: 'challenge', value: 'Continue com a hidratação e alimentação limpa. Reintroduza alimentos probióticos (kefir, kombucha) para a saúde intestinal. Mantenha a rotina e observe as mudanças na sua pele.'}
         ],
       },
     ],
   },
   {
     id: '2',
-    title: 'Módulo 2 – Cuidados Diários e Rotina Natural',
+    title: 'Módulo 2 – Rotina de Cuidados Naturais',
     description: 'Aprenda a cuidar da sua pele com produtos e técnicas naturais.',
     image: findImage('module-2'),
     levels: [
@@ -86,10 +87,10 @@ export const modules: Module[] = [
       },
       {
         id: '2-3',
-        title: 'Nível 3: Criação de rotina personalizada',
-        description: 'Gere um plano de cuidados diários baseado nas suas necessidades.',
+        title: 'Nível 3: Rotina Pronta de 30 dias',
+        description: 'Siga uma rotina diária de cuidados naturais para fortalecer e acalmar sua pele.',
         content: [
-            { type: 'custom', value: 'Responda o questionário para que a IA crie sua rotina ideal. Lembretes serão configurados para te ajudar a manter a consistência.'}
+            { type: 'custom', value: 'Manhã: Limpeza suave, tônico e protetor solar. Noite: Limpeza profunda, tratamento (máscara de argila 2x/semana) e hidratação.'}
         ],
       },
     ],
@@ -118,10 +119,10 @@ export const modules: Module[] = [
       },
       {
         id: '3-3',
-        title: 'Nível 3: Desafio de 30 dias',
+        title: 'Nível 3: Desafio de 30 dias de Bem-Estar',
         description: 'Incorpore novos hábitos e veja a transformação.',
         content: [
-            { type: 'challenge', value: 'Complete as tarefas diárias por 30 dias e ganhe pontos. A maior recompensa será sua pele renovada!'}
+            { type: 'challenge', value: 'Complete as tarefas diárias por 30 dias: 10 min de meditação, 8h de sono, 30 min de atividade física. A maior recompensa será sua pele e mente renovadas!'}
         ],
       },
     ],

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import type { Level, Module } from '@/lib/modules-data';
 import { modules } from '@/lib/modules-data';
@@ -171,14 +170,7 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
                         </div>
                     ))}
                 </div>
-                {moduleId === '2' && level.id === '2-3' && (
-                <Button asChild className="mt-6">
-                    <Link href="/routine-generator">
-                    Criar Rotina Personalizada <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                </Button>
-                )}
-
+                
                 {!completed && (
                      <Button onClick={() => handleCompleteLevel(level.id, index)} className="mt-6">
                         Concluir Nível <CheckSquare className="ml-2 h-4 w-4" />

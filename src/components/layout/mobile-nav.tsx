@@ -11,7 +11,6 @@ import { cn } from '@/lib/utils';
 const navLinks = [
     { href: '/', label: 'Início'},
     { href: '/diary', label: 'Diário da Pele' },
-    { href: '/routine-generator', label: 'Rotina Personalizada' },
 ];
 
 export function MobileNav() {

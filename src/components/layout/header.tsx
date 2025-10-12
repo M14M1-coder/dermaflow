@@ -9,7 +9,6 @@ import { MobileNav } from './mobile-nav';
 const navLinks = [
   { href: '/', label: 'Início' },
   { href: '/diary', label: 'Diário da Pele' },
-  { href: '/routine-generator', label: 'Gerador de Rotina' },
 ];
 
 export function Header() {
