@@ -30,7 +30,7 @@ export default function RootLayout({
       <body className={cn('font-body antialiased')}>
         <div id="background-container" className="fixed inset-0 z-[-1]">
           <Image
-            src="https://i.imgur.com/3v7Lri5.png"
+            src="https://i.imgur.com/L16uD0q.png"
             alt="Fundo natural com plantas"
             fill
             className="object-cover"
