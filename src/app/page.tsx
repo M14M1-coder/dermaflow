@@ -9,11 +9,12 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 
 export default function Home() {
     const [unlockedModules, setUnlockedModules] = useState<Record<string, boolean>>({ '1': true });
     const [isClient, setIsClient] = useState(false);
+    const [showLockedDialog, setShowLockedDialog] = useState(false);
 
     useEffect(() => {
         setIsClient(true);
@@ -35,6 +36,12 @@ export default function Home() {
         return !!unlockedModules[moduleId];
     }
 
+    const handleModuleClick = (unlocked: boolean) => {
+        if (!unlocked) {
+            setShowLockedDialog(true);
+        }
+    }
+
   return (
     <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
       <header className="text-center mb-12">
@@ -49,51 +56,63 @@ export default function Home() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {modules.map((mod) => {
             const unlocked = isModuleUnlocked(mod.id);
+            const ModuleWrapper = unlocked ? Link : 'div';
+            
             return (
-          <Card key={mod.id} className={cn(
-              "flex flex-col overflow-hidden shadow-lg transition-all duration-300 ease-in-out bg-card",
-              unlocked ? "hover:shadow-xl" : "opacity-70"
-              )}>
-            <CardHeader className="p-0">
-               <div className="relative h-48 w-full">
-                <Image
-                  src={mod.image.imageUrl}
-                  alt={mod.image.description}
-                  fill
-                  className={cn("object-cover", !unlocked && "grayscale")}
-                  data-ai-hint={mod.image.imageHint}
-                />
-               </div>
-            </CardHeader>
-            <CardContent className="flex flex-col flex-grow p-6">
-                <div className="flex justify-between items-start mb-2">
-                    <Badge variant="secondary" className="w-fit">{`Módulo ${mod.id}`}</Badge>
-                    {unlocked ? <Unlock className="h-5 w-5 text-primary" /> : <Lock className="h-5 w-5 text-muted-foreground" />}
-                </div>
-              <CardTitle className="mb-2 text-2xl">{mod.title.split('–')[1].trim()}</CardTitle>
-              <CardDescription className="flex-grow mb-4">{mod.description}</CardDescription>
-                <TooltipProvider>
-                    <Tooltip>
-                        <TooltipTrigger asChild>
-                            <div className="w-full mt-auto">
-                                <Button asChild className="w-full" disabled={!unlocked}>
-                                    <Link href={unlocked ? `/modules/${mod.id}`: '#'}>
-                                    Começar Módulo <ArrowRight className="ml-2 h-4 w-4" />
-                                    </Link>
-                                </Button>
-                            </div>
-                        </TooltipTrigger>
-                        {!unlocked && (
-                            <TooltipContent>
-                                <p>Complete os módulos anteriores para liberar.</p>
-                            </TooltipContent>
-                        )}
-                    </Tooltip>
-                </TooltipProvider>
-            </CardContent>
-          </Card>
+              <ModuleWrapper
+                href={unlocked ? `/modules/${mod.id}`: ''}
+                key={mod.id}
+                onClick={() => handleModuleClick(unlocked)}
+                className={cn(!unlocked && "cursor-pointer")}
+              >
+                  <Card className={cn(
+                      "flex flex-col h-full overflow-hidden shadow-lg transition-all duration-300 ease-in-out bg-card",
+                      unlocked ? "hover:shadow-xl" : "opacity-70"
+                      )}>
+                    <CardHeader className="p-0">
+                       <div className="relative h-48 w-full">
+                        <Image
+                          src={mod.image.imageUrl}
+                          alt={mod.image.description}
+                          fill
+                          className={cn("object-cover", !unlocked && "grayscale")}
+                          data-ai-hint={mod.image.imageHint}
+                        />
+                       </div>
+                    </CardHeader>
+                    <CardContent className="flex flex-col flex-grow p-6">
+                        <div className="flex justify-between items-start mb-2">
+                            <Badge variant="secondary" className="w-fit">{`Módulo ${mod.id}`}</Badge>
+                            {unlocked ? <Unlock className="h-5 w-5 text-primary" /> : <Lock className="h-5 w-5 text-muted-foreground" />}
+                        </div>
+                      <CardTitle className="mb-2 text-2xl">{mod.title.split('–')[1].trim()}</CardTitle>
+                      <CardDescription className="flex-grow mb-4">{mod.description}</CardDescription>
+                        <div className="w-full mt-auto">
+                            <Button asChild={unlocked} className="w-full" disabled={!unlocked}>
+                                <span>
+                                  Começar Módulo <ArrowRight className="ml-2 h-4 w-4" />
+                                </span>
+                            </Button>
+                        </div>
+                    </CardContent>
+                  </Card>
+              </ModuleWrapper>
         )})}
       </div>
+      
+      <AlertDialog open={showLockedDialog} onOpenChange={setShowLockedDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Módulo Bloqueado</AlertDialogTitle>
+            <AlertDialogDescription>
+              Você precisa desbloquear os módulos anteriores antes de acessar este módulo.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={() => setShowLockedDialog(false)}>OK</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
