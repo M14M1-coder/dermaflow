@@ -3,11 +3,13 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import type { Level } from '@/lib/modules-data';
+import type { Level, Module } from '@/lib/modules-data';
+import { modules } from '@/lib/modules-data';
 import { Button } from '@/components/ui/button';
 import { CheckSquare, ArrowRight, PlayCircle, Star, BookOpen, Lock, Unlock } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { useRouter } from 'next/navigation';
 
 interface LevelAccordionProps {
   levels: Level[];
@@ -24,6 +26,7 @@ const contentIcons: Record<Level['content'][0]['type'], React.ReactNode> = {
 
 export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
     const { toast } = useToast();
+    const router = useRouter();
     const [unlockedLevels, setUnlockedLevels] = useState<Record<string, boolean>>({});
     const [activeAccordionItem, setActiveAccordionItem] = useState<string | undefined>('item-0');
 
@@ -44,6 +47,31 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
             setUnlockedLevels({ [levels[0].id]: true });
         }
     }, [moduleId, levels, storageKey]);
+
+    const unlockNextModule = () => {
+        const currentModuleIndex = modules.findIndex(m => m.id === moduleId);
+        const nextModule = modules[currentModuleIndex + 1];
+
+        if (nextModule) {
+            try {
+                const savedUnlockedModules = localStorage.getItem('unlockedModules');
+                const unlockedModules = savedUnlockedModules ? JSON.parse(savedUnlockedModules) : {};
+                const newUnlockedModules = { ...unlockedModules, [nextModule.id]: true };
+                localStorage.setItem('unlockedModules', JSON.stringify(newUnlockedModules));
+                toast({
+                    title: "Parabéns! Novo módulo liberado 🎉",
+                    description: `Você desbloqueou o Módulo ${nextModule.id}: ${nextModule.title.split('–')[1].trim()}`,
+                });
+            } catch (error) {
+                console.error("Could not unlock next module in localStorage", error);
+            }
+        } else {
+             toast({
+                title: "Jornada Completa!",
+                description: "Você completou todos os módulos. Incrível! 🚀",
+            });
+        }
+    }
 
     const handleCompleteLevel = (levelId: string, levelIndex: number) => {
         const nextLevel = levels[levelIndex + 1];
@@ -71,6 +99,9 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
                 title: "Módulo Concluído!",
                 description: "Você completou todos os níveis deste módulo. 🎉",
             });
+            unlockNextModule();
+            // Optional: Redirect back to home to see the unlocked module
+            setTimeout(() => router.push('/'), 2000);
         }
     };
 
@@ -79,6 +110,19 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
     };
     
     const isLevelCompleted = (levelIndex: number) => {
+        if (levelIndex === levels.length - 1) { // Last level
+             const nextModule = modules[modules.findIndex(m => m.id === moduleId) + 1];
+             if (!nextModule) return true; // It's the last level of the last module
+             try {
+                const savedUnlockedModules = localStorage.getItem('unlockedModules');
+                if (savedUnlockedModules) {
+                    return !!(JSON.parse(savedUnlockedModules)[nextModule.id]);
+                }
+                return false;
+             } catch {
+                return false;
+             }
+        }
         const nextLevel = levels[levelIndex + 1];
         return nextLevel ? isLevelUnlocked(nextLevel.id) : false;
     }
