@@ -31,34 +31,35 @@ const findImage = (id: string) => {
 export const modules: Module[] = [
   {
     id: '1',
-    title: 'Módulo 1 – Desafio Detox de 30 Dias',
-    description: 'Um plano diário para desintoxicar o corpo e acalmar a pele.',
+    title: 'Módulo 1 – A Base da Pele Saudável',
+    description: 'Entenda os princípios fundamentais para começar sua jornada.',
     image: findImage('module-1'),
     levels: [
       {
         id: '1-1',
-        title: 'Semana 1: A Preparação',
-        description: 'Prepare seu corpo e mente para a jornada de desintoxicação.',
+        title: 'Nível 1: Desvendando sua Pele',
+        description: 'Aprenda a identificar seu tipo de pele e suas necessidades.',
         content: [
-            { type: 'text', value: 'O objetivo desta semana é reduzir gradualmente os alimentos inflamatórios e aumentar a hidratação.'},
-            { type: 'checklist', value: 'Dia 1-2: Beba 2L de água/dia. Dia 3-4: Elimine açúcar refinado. Dia 5-7: Consuma 1 suco verde pela manhã e corte laticínios.'}
+            { type: 'text', value: 'Observe sua pele ao longo do dia. Ela fica brilhante (oleosa), repuxa (seca) ou um misto dos dois (mista)?'},
+            { type: 'challenge', value: 'Anote por 3 dias como sua pele se sente pela manhã, tarde e noite.'}
         ],
       },
       {
         id: '1-2',
-        title: 'Semana 2: A Limpeza Profunda',
-        description: 'Intensifique a desintoxicação com chás e alimentação focada.',
+        title: 'Nível 2: O Poder da Água',
+        description: 'A hidratação é o segredo número um para uma pele radiante.',
         content: [
-             { type: 'text', value: 'Introduza chás depurativos e foque em alimentos que ajudam o fígado.'},
-             { type: 'checklist', value: 'Diariamente: 2L de água, suco verde. Adicione chá de dente-de-leão 1x/dia e consuma vegetais crucíferos (brócolis, couve-flor).'}
+             { type: 'text', value: 'Beber água suficiente ajuda a eliminar toxinas e manter a elasticidade da pele.'},
+             { type: 'checklist', value: 'Beba 2 litros de água por dia.'}
         ],
       },
       {
         id: '1-3',
-        title: 'Semana 3-4: Reequilíbrio e Nutrição',
-        description: 'Nutra seu corpo para fortalecer a pele de dentro para fora.',
+        title: 'Nível 3: Alimentação Amiga da Pele',
+        description: 'Descubra os alimentos que nutrem e protegem sua pele.',
         content: [
-            { type: 'challenge', value: 'Continue com a hidratação e alimentação limpa. Reintroduza alimentos probióticos (kefir, kombucha) para a saúde intestinal. Mantenha a rotina e observe as mudanças na sua pele.'}
+            { type: 'text', value: 'Alimentos ricos em antioxidantes, como frutas vermelhas e folhas verdes, combatem os radicais livres.'},
+            { type: 'challenge', value: 'Adicione uma porção de frutas vermelhas ao seu café da manhã por uma semana.'}
         ],
       },
     ],
@@ -71,26 +72,26 @@ export const modules: Module[] = [
     levels: [
       {
         id: '2-1',
-        title: 'Nível 1: Descubra seu tipo de pele',
-        description: 'O primeiro passo para um cuidado eficaz é conhecer sua pele.',
+        title: 'Nível 1: Limpeza Suave',
+        description: 'O primeiro passo para uma pele saudável é a limpeza correta.',
         content: [
-            { type: 'text', value: 'Sua pele é oleosa, seca, mista ou sensível? Observe como ela se comporta ao longo do dia para identificar.'}
+            { type: 'text', value: 'Use produtos naturais como óleos vegetais (coco, amêndoas) para remover a maquiagem e impurezas sem agredir a pele.'}
         ],
       },
       {
         id: '2-2',
-        title: 'Nível 2: Passo a passo de limpeza e hidratação',
-        description: 'Aprenda a rotina correta com ingredientes que você tem em casa.',
+        title: 'Nível 2: Tonificação e Equilíbrio',
+        description: 'Restaure o pH da sua pele e prepare-a para a hidratação.',
         content: [
-            { type: 'text', value: 'Limpeza com óleo de coco, tonificação com água de arroz e hidratação com gel de aloe vera são exemplos de passos simples e poderosos.'}
+            { type: 'text', value: 'Água de arroz ou chá de camomila frio são excelentes tônicos naturais.'}
         ],
       },
       {
         id: '2-3',
-        title: 'Nível 3: Rotina Pronta de 30 dias',
-        description: 'Siga uma rotina diária de cuidados naturais para fortalecer e acalmar sua pele.',
+        title: 'Nível 3: Hidratação Profunda',
+        description: 'Nutra sua pele com ingredientes puros e eficazes.',
         content: [
-            { type: 'custom', value: 'Manhã: Limpeza suave, tônico e protetor solar. Noite: Limpeza profunda, tratamento (máscara de argila 2x/semana) e hidratação.'}
+            { type: 'text', value: 'Gel de aloe vera (babosa) puro é um hidratante poderoso e calmante para todos os tipos de pele.'}
         ],
       },
     ],
@@ -103,26 +104,26 @@ export const modules: Module[] = [
     levels: [
       {
         id: '3-1',
-        title: 'Nível 1: Hábitos e alimentação anti-acne',
-        description: 'O que você come e faz reflete diretamente na sua pele.',
+        title: 'Nível 1: O Impacto do Estresse',
+        description: 'Entenda como o estresse afeta sua pele e como gerenciá-lo.',
         content: [
-            { type: 'text', value: 'Priorize alimentos ricos em zinco, vitamina A e ômega-3. Evite laticínios e alimentos de alto índice glicêmico.'}
+            { type: 'text', value: 'O estresse aumenta o cortisol, que pode levar à acne. Práticas de relaxamento são essenciais.'}
         ],
       },
       {
         id: '3-2',
-        title: 'Nível 2: Controle do estresse e sono',
-        description: 'O equilíbrio emocional é fundamental para uma pele radiante.',
+        title: 'Nível 2: A Importância do Sono',
+        description: 'É durante o sono que sua pele se regenera e se repara.',
         content: [
-            { type: 'text', value: 'Pratique meditação, respiração profunda e garanta 8 horas de sono por noite. O cortisol (hormônio do estresse) é um grande vilão da pele.'}
+            { type: 'text', value: 'Tente dormir de 7 a 8 horas por noite. A falta de sono pode causar olheiras e pele sem brilho.'}
         ],
       },
       {
         id: '3-3',
-        title: 'Nível 3: Desafio de 30 dias de Bem-Estar',
-        description: 'Incorpore novos hábitos e veja a transformação.',
+        title: 'Nível 3: Criando Hábitos Duradouros',
+        description: 'Integre os aprendizados na sua vida para resultados permanentes.',
         content: [
-            { type: 'challenge', value: 'Complete as tarefas diárias por 30 dias: 10 min de meditação, 8h de sono, 30 min de atividade física. A maior recompensa será sua pele e mente renovadas!'}
+            { type: 'challenge', value: 'Escolha 3 hábitos dos módulos e pratique-os por 21 dias seguidos para que se tornem parte da sua rotina.'}
         ],
       },
     ],
