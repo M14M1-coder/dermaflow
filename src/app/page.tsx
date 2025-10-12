@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Eye, EyeOff, Leaf } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import Image from 'next/image';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -33,8 +34,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-sm">
+    <div className="relative flex min-h-screen items-center justify-center bg-background px-4">
+        <div className="absolute inset-0 z-0">
+            <Image
+                src="https://i.imgur.com/9DOYikW.png"
+                alt="Mulher com pele limpa e natural"
+                fill
+                className="object-cover"
+                data-ai-hint="skincare woman"
+            />
+            <div className="absolute inset-0 bg-black/50" />
+        </div>
+      <Card className="w-full max-w-sm z-10 bg-card/90 backdrop-blur-sm">
         <CardHeader className="text-center">
             <div className="flex justify-center items-center mb-4">
                  <Leaf className="h-8 w-8 text-primary" />
