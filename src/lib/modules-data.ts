@@ -31,8 +31,8 @@ const findImage = (id: string) => {
 export const modules: Module[] = [
   {
     id: '1',
-    title: 'Módulo 1 – A Base da Pele Saudável',
-    description: 'Entenda os princípios fundamentais para começar sua jornada.',
+    title: 'Módulo 1 – Limpeza e Desintoxicação',
+    description: 'Liberte sua pele de toxinas e impurezas para uma base renovada.',
     image: findImage('module-1'),
     levels: [
       {
