@@ -120,7 +120,7 @@ export default function Home() {
                       <CardDescription className="flex-grow mb-4">{mod.description}</CardDescription>
                         <div className="w-full mt-auto">
                             <Button asChild={unlocked} className="w-full" disabled={!unlocked}>
-                                <span>
+                                <span className="inline-flex items-center justify-center">
                                   Começar Módulo <ArrowRight className="ml-2 h-4 w-4" />
                                 </span>
                             </Button>
