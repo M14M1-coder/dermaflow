@@ -78,6 +78,11 @@ export default function Home() {
                           className={cn("object-cover", !unlocked && "grayscale")}
                           data-ai-hint={mod.image.imageHint}
                         />
+                        {!unlocked && (
+                            <div className="absolute inset-0 flex items-center justify-center bg-black/50">
+                                <span className="text-white font-bold text-2xl tracking-widest">BLOQUEADO</span>
+                            </div>
+                        )}
                        </div>
                     </CardHeader>
                     <CardContent className="flex flex-col flex-grow p-6">
