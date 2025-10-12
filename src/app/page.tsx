@@ -1,149 +1,88 @@
+
 'use client';
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowRight, Lock, Unlock, PartyPopper } from 'lucide-react';
-import { modules } from '@/lib/modules-data';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { cn } from '@/lib/utils';
-import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Eye, EyeOff, Leaf } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
-export default function Home() {
-    const [unlockedModules, setUnlockedModules] = useState<Record<string, boolean>>({ '1': true });
-    const [allModulesCompleted, setAllModulesCompleted] = useState(false);
-    const [isClient, setIsClient] = useState(false);
-    const [showLockedDialog, setShowLockedDialog] = useState(false);
+export default function LoginPage() {
+  const router = useRouter();
+  const { toast } = useToast();
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
-    useEffect(() => {
-        setIsClient(true);
-        try {
-            const savedProgress = localStorage.getItem('unlockedModules');
-            if (savedProgress) {
-                setUnlockedModules(JSON.parse(savedProgress));
-            } else {
-                 // By default, only module 1 is unlocked
-                localStorage.setItem('unlockedModules', JSON.stringify({ '1': true }));
-            }
-            
-            const allDone = localStorage.getItem('allModulesCompleted');
-            if (allDone) {
-                setAllModulesCompleted(JSON.parse(allDone));
-            }
-
-        } catch (error) {
-            console.error("Could not load progress from localStorage", error);
-        }
-    }, []);
-
-    const isModuleUnlocked = (moduleId: string) => {
-        if (!isClient) return moduleId === '1'; // SSR fallback
-        return !!unlockedModules[moduleId];
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (password === 'limpeza') {
+      // In a real app, you'd handle auth state more securely (e.g., with contexts/tokens)
+      // For this case, we'll just navigate.
+      router.push('/home');
+    } else {
+      toast({
+        title: 'Senha incorreta',
+        description: 'Por favor, verifique a senha e tente novamente.',
+        variant: 'destructive',
+      });
     }
-
-    const handleModuleClick = (unlocked: boolean) => {
-        if (!unlocked) {
-            setShowLockedDialog(true);
-        }
-    }
+  };
 
   return (
-    <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-      <header className="text-center mb-12">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-          Método Natural Anti-Acne
-        </h1>
-        <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
-          Escolha seu módulo e comece sua transformação 🌿
-        </p>
-      </header>
-      
-      {isClient && allModulesCompleted && (
-          <Card className="mb-8 bg-gradient-to-br from-primary/80 to-secondary/80 text-primary-foreground border-2 border-primary shadow-2xl transform hover:scale-[1.02] transition-transform duration-300">
-            <Link href="/final-challenge">
-              <div className="flex flex-col md:flex-row items-center justify-between p-6">
-                  <div className="flex items-center gap-4 mb-4 md:mb-0">
-                      <PartyPopper className="h-10 w-10" />
-                      <div>
-                          <CardTitle className="text-2xl">Parabéns! Você completou a jornada!</CardTitle>
-                          <CardDescription className="text-primary-foreground/90">O Último Desafio: 30 dias para transformar sua pele!</CardDescription>
-                      </div>
-                  </div>
-                  <Button variant="secondary" size="lg" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90">
-                      Começar Desafio Final <ArrowRight className="ml-2"/>
-                  </Button>
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <Card className="w-full max-w-sm">
+        <CardHeader className="text-center">
+            <div className="flex justify-center items-center mb-4">
+                 <Leaf className="h-8 w-8 text-primary" />
+            </div>
+          <CardTitle>Bem-vindo(a) de volta!</CardTitle>
+          <CardDescription>Acesse sua conta para continuar sua jornada.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="username">Nome de usuário</Label>
+              <Input
+                id="username"
+                type="text"
+                placeholder="Qualquer nome de usuário"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">Senha</Label>
+              <div className="relative">
+                <Input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  <span className="sr-only">{showPassword ? 'Esconder senha' : 'Mostrar senha'}</span>
+                </Button>
               </div>
-            </Link>
-          </Card>
-      )}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {modules.map((mod) => {
-            const unlocked = isModuleUnlocked(mod.id);
-            const ModuleWrapper = unlocked ? Link : 'div';
-            
-            return (
-              <ModuleWrapper
-                href={unlocked ? `/modules/${mod.id}`: ''}
-                key={mod.id}
-                onClick={() => handleModuleClick(unlocked)}
-                className={cn(!unlocked && "cursor-pointer")}
-              >
-                  <Card className={cn(
-                      "flex flex-col h-full overflow-hidden shadow-lg transition-all duration-300 ease-in-out bg-card",
-                      unlocked ? "hover:shadow-xl" : "opacity-70"
-                      )}>
-                    <CardHeader className="p-0">
-                       <div className="relative h-48 w-full">
-                        <Image
-                          src={mod.image.imageUrl}
-                          alt={mod.image.description}
-                          fill
-                          className={cn("object-cover", !unlocked && "grayscale")}
-                          data-ai-hint={mod.image.imageHint}
-                        />
-                        {!unlocked && (
-                            <div className="absolute inset-0 flex items-center justify-center bg-black/50">
-                                <span className="text-white font-bold text-2xl tracking-widest">BLOQUEADO</span>
-                            </div>
-                        )}
-                       </div>
-                    </CardHeader>
-                    <CardContent className="flex flex-col flex-grow p-6">
-                        <div className="flex justify-between items-start mb-2">
-                            <Badge variant="secondary" className="w-fit">{`Módulo ${mod.id}`}</Badge>
-                            {unlocked ? <Unlock className="h-5 w-5 text-primary" /> : <Lock className="h-5 w-5 text-muted-foreground" />}
-                        </div>
-                      <CardTitle className="mb-2 text-2xl">{mod.title.split('–')[1].trim()}</CardTitle>
-                      <CardDescription className="flex-grow mb-4">{mod.description}</CardDescription>
-                        <div className="w-full mt-auto">
-                            <Button asChild={unlocked} className="w-full" disabled={!unlocked}>
-                                <span className="inline-flex items-center justify-center">
-                                  Começar Módulo <ArrowRight className="ml-2 h-4 w-4" />
-                                </span>
-                            </Button>
-                        </div>
-                    </CardContent>
-                  </Card>
-              </ModuleWrapper>
-        )})}
-      </div>
-      
-      <AlertDialog open={showLockedDialog} onOpenChange={setShowLockedDialog}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Módulo Bloqueado</AlertDialogTitle>
-            <AlertDialogDescription>
-              Você precisa desbloquear os módulos anteriores antes de acessar este módulo.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogAction onClick={() => setShowLockedDialog(false)}>OK</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+            </div>
+            <Button type="submit" className="w-full">
+              Entrar
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -9,7 +10,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-    { href: '/', label: 'Início'},
+    { href: '/home', label: 'Início'},
     { href: '/diary', label: 'Diário da Pele' },
 ];
 
