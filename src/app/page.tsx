@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Lock, Unlock } from 'lucide-react';
+import { ArrowRight, Lock, Unlock, PartyPopper } from 'lucide-react';
 import { modules } from '@/lib/modules-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,6 +13,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescript
 
 export default function Home() {
     const [unlockedModules, setUnlockedModules] = useState<Record<string, boolean>>({ '1': true });
+    const [allModulesCompleted, setAllModulesCompleted] = useState(false);
     const [isClient, setIsClient] = useState(false);
     const [showLockedDialog, setShowLockedDialog] = useState(false);
 
@@ -26,8 +27,14 @@ export default function Home() {
                  // By default, only module 1 is unlocked
                 localStorage.setItem('unlockedModules', JSON.stringify({ '1': true }));
             }
+            
+            const allDone = localStorage.getItem('allModulesCompleted');
+            if (allDone) {
+                setAllModulesCompleted(JSON.parse(allDone));
+            }
+
         } catch (error) {
-            console.error("Could not load module progress from localStorage", error);
+            console.error("Could not load progress from localStorage", error);
         }
     }, []);
 
@@ -52,6 +59,25 @@ export default function Home() {
           Escolha seu módulo e comece sua transformação 🌿
         </p>
       </header>
+      
+      {isClient && allModulesCompleted && (
+          <Card className="mb-8 bg-gradient-to-br from-primary/80 to-secondary/80 text-primary-foreground border-2 border-primary shadow-2xl transform hover:scale-[1.02] transition-transform duration-300">
+            <Link href="/final-challenge">
+              <div className="flex flex-col md:flex-row items-center justify-between p-6">
+                  <div className="flex items-center gap-4 mb-4 md:mb-0">
+                      <PartyPopper className="h-10 w-10" />
+                      <div>
+                          <CardTitle className="text-2xl">Parabéns! Você completou a jornada!</CardTitle>
+                          <CardDescription className="text-primary-foreground/90">O Último Desafio: 30 dias para transformar sua pele!</CardDescription>
+                      </div>
+                  </div>
+                  <Button variant="secondary" size="lg" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90">
+                      Começar Desafio Final <ArrowRight className="ml-2"/>
+                  </Button>
+              </div>
+            </Link>
+          </Card>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {modules.map((mod) => {

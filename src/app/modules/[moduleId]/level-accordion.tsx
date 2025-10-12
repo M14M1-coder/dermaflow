@@ -69,6 +69,11 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
                 title: "Jornada Completa!",
                 description: "Você completou todos os módulos. Incrível! 🚀",
             });
+            try {
+                localStorage.setItem('allModulesCompleted', JSON.stringify(true));
+            } catch (error) {
+                console.error("Could not save all modules completed status", error);
+            }
         }
     }
 
@@ -111,7 +116,14 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
     const isLevelCompleted = (levelIndex: number) => {
         if (levelIndex === levels.length - 1) { // Last level
              const nextModule = modules[modules.findIndex(m => m.id === moduleId) + 1];
-             if (!nextModule) return true; // It's the last level of the last module
+             if (!nextModule) { // It's the last level of the last module
+                try {
+                    const allDone = localStorage.getItem('allModulesCompleted');
+                    return allDone ? JSON.parse(allDone) : false;
+                } catch {
+                    return false;
+                }
+             }
              try {
                 const savedUnlockedModules = localStorage.getItem('unlockedModules');
                 if (savedUnlockedModules) {
