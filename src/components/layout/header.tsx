@@ -3,13 +3,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Leaf } from 'lucide-react';
+import { Leaf, BookUser, Home } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { MobileNav } from './mobile-nav';
 
 const navLinks = [
-  { href: '/home', label: 'Início' },
-  { href: '/diary', label: 'Diário da Pele' },
+  { href: '/home', label: 'Início', icon: Home },
+  { href: '/diary', label: 'Diário da Pele', icon: BookUser },
 ];
 
 export function Header() {
@@ -36,10 +36,11 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  'transition-colors hover:text-foreground/80',
+                  'transition-colors hover:text-foreground/80 flex items-center gap-2',
                   pathname === link.href ? 'text-foreground' : 'text-foreground/60'
                 )}
               >
+                <link.icon className="h-4 w-4" />
                 {link.label}
               </Link>
             ))}

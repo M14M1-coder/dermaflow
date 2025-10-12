@@ -4,14 +4,14 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, Leaf, LogOut } from 'lucide-react';
+import { Menu, Leaf, LogOut, BookUser, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-    { href: '/home', label: 'Início'},
-    { href: '/diary', label: 'Diário da Pele' },
+    { href: '/home', label: 'Início', icon: Home},
+    { href: '/diary', label: 'Diário da Pele', icon: BookUser },
 ];
 
 export function MobileNav() {
@@ -32,31 +32,34 @@ export function MobileNav() {
           <span className="sr-only">Abrir menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-[300px] sm:w-[300px] bg-background flex flex-col p-0">
+      <SheetContent side="left" className="w-[260px] sm:w-[280px] bg-background flex flex-col p-0">
         <div className="flex flex-col h-full">
-            <div className="flex items-center gap-2 px-4 py-6 border-b">
+            <div className="flex items-center gap-2 px-4 py-5 border-b">
                 <Leaf className="h-6 w-6 text-primary" />
                 <span className="font-headline text-lg font-bold">Pele Livre</span>
             </div>
-          <nav className="flex flex-col gap-4 p-4">
-            {navLinks.map((link) => (
+          <nav className="flex flex-col gap-1 p-4">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              return (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  'text-lg font-medium transition-colors hover:text-primary',
-                  pathname === link.href ? 'text-primary' : 'text-foreground/70'
+                  'flex items-center gap-3 rounded-md p-3 text-base font-medium transition-colors hover:bg-accent hover:text-accent-foreground',
+                  pathname === link.href ? 'bg-accent text-accent-foreground' : 'text-foreground/70'
                 )}
               >
+                <Icon className="h-5 w-5" />
                 {link.label}
               </Link>
-            ))}
+            )})}
           </nav>
 
           <div className="mt-auto p-4 border-t">
-              <Button variant="ghost" className="w-full justify-start text-lg text-foreground/70 hover:text-primary" onClick={handleLogout}>
-                <LogOut className="mr-4 h-6 w-6" />
+              <Button variant="ghost" className="w-full justify-start p-3 text-base font-medium text-foreground/70 hover:text-primary" onClick={handleLogout}>
+                <LogOut className="mr-3 h-5 w-5" />
                 Sair do App
               </Button>
           </div>
