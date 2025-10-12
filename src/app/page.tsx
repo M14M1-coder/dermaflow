@@ -49,7 +49,6 @@ export default function LoginPage() {
               <Input
                 id="username"
                 type="text"
-                placeholder="Qualquer nome de usuário"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
