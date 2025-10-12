@@ -34,7 +34,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="relative flex min-h-screen items-center justify-center px-4">
         <div className="absolute inset-0 z-0">
             <Image
                 src="https://i.imgur.com/9DOYikW.png"

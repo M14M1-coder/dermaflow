@@ -4,6 +4,7 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import { Header } from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
+import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: 'Pele Livre – Método Natural Anti-Acne',
@@ -27,7 +28,17 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
       </head>
       <body className={cn('font-body antialiased')}>
-        <div className="relative flex min-h-screen flex-col bg-background">
+        <div id="background-container" className="fixed inset-0 z-[-1]">
+          <Image
+            src="https://i.imgur.com/zmvnevC.png"
+            alt="Fundo natural com plantas"
+            fill
+            className="object-cover"
+            data-ai-hint="natural plants background"
+          />
+          <div className="absolute inset-0 bg-background/80" />
+        </div>
+        <div className="relative flex min-h-screen flex-col">
           <Header />
           <main className="flex-1">{children}</main>
         </div>
