@@ -1,10 +1,13 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import type { Level } from '@/lib/modules-data';
 import { Button } from '@/components/ui/button';
-import { CheckSquare, ArrowRight, PlayCircle, Star, BookOpen } from 'lucide-react';
+import { CheckSquare, ArrowRight, PlayCircle, Star, BookOpen, Lock, Unlock } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 interface LevelAccordionProps {
   levels: Level[];
@@ -17,47 +20,130 @@ const contentIcons: Record<Level['content'][0]['type'], React.ReactNode> = {
     video: <PlayCircle className="h-5 w-5 text-primary" />,
     challenge: <Star className="h-5 w-5 text-primary" />,
     custom: <Star className="h-5 w-5 text-primary" />,
-}
+};
 
 export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
+    const { toast } = useToast();
+    const [unlockedLevels, setUnlockedLevels] = useState<Record<string, boolean>>({});
+    const [activeAccordionItem, setActiveAccordionItem] = useState<string | undefined>('item-0');
+
+
+    const storageKey = `module-${moduleId}-progress`;
+
+    useEffect(() => {
+        try {
+            const savedProgress = localStorage.getItem(storageKey);
+            if (savedProgress) {
+                setUnlockedLevels(JSON.parse(savedProgress));
+            } else {
+                // Unlock the first level by default
+                setUnlockedLevels({ [levels[0].id]: true });
+            }
+        } catch (error) {
+            console.error("Could not load progress from localStorage", error);
+            setUnlockedLevels({ [levels[0].id]: true });
+        }
+    }, [moduleId, levels, storageKey]);
+
+    const handleCompleteLevel = (levelId: string, levelIndex: number) => {
+        const nextLevel = levels[levelIndex + 1];
+        if (nextLevel) {
+            const newProgress = { ...unlockedLevels, [nextLevel.id]: true };
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(newProgress));
+                setUnlockedLevels(newProgress);
+                toast({
+                    title: "Parabéns!",
+                    description: "Próximo nível liberado! ✨",
+                });
+                // Open the next level accordion
+                setActiveAccordionItem(`item-${levelIndex + 1}`);
+            } catch (error) {
+                console.error("Could not save progress to localStorage", error);
+                 toast({
+                    title: "Erro",
+                    description: "Não foi possível salvar seu progresso.",
+                    variant: "destructive"
+                });
+            }
+        } else {
+             toast({
+                title: "Módulo Concluído!",
+                description: "Você completou todos os níveis deste módulo. 🎉",
+            });
+        }
+    };
+
+    const isLevelUnlocked = (levelId: string) => {
+        return !!unlockedLevels[levelId];
+    };
+    
+    const isLevelCompleted = (levelIndex: number) => {
+        const nextLevel = levels[levelIndex + 1];
+        return nextLevel ? isLevelUnlocked(nextLevel.id) : false;
+    }
+
   return (
-    <Accordion type="single" collapsible className="w-full">
-      {levels.map((level, index) => (
-        <AccordionItem value={`item-${index}`} key={level.id}>
-          <AccordionTrigger className="text-xl hover:no-underline">
-            <div className="flex items-center gap-4 text-left">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground font-bold text-lg flex-shrink-0">
-                {index + 1}
-              </div>
-              <div>
-                <h3 className="text-2xl">{level.title}</h3>
-                <p className="font-body font-normal text-sm text-muted-foreground">{level.description}</p>
-              </div>
-            </div>
-          </AccordionTrigger>
-          <AccordionContent className="pl-16 pr-4 pt-4 ml-2 border-l-2 border-primary/20">
-            <div className="space-y-4">
-                {level.content.map((item, itemIndex) => (
-                    <div key={itemIndex} className="flex items-start gap-4">
-                        <div className="mt-1">
-                            {contentIcons[item.type]}
+    <Accordion 
+        type="single" 
+        collapsible 
+        className="w-full"
+        value={activeAccordionItem}
+        onValueChange={setActiveAccordionItem}
+    >
+      {levels.map((level, index) => {
+        const unlocked = isLevelUnlocked(level.id);
+        const completed = isLevelCompleted(index);
+
+        return (
+            <AccordionItem value={`item-${index}`} key={level.id} disabled={!unlocked}>
+            <AccordionTrigger className="text-xl hover:no-underline disabled:opacity-50 disabled:cursor-not-allowed" disabled={!unlocked}>
+                <div className="flex items-center gap-4 text-left w-full">
+                <div className={cn(
+                    "flex h-12 w-12 items-center justify-center rounded-full text-secondary-foreground font-bold text-lg flex-shrink-0",
+                    unlocked ? "bg-secondary" : "bg-muted"
+                )}>
+                    {index + 1}
+                </div>
+                <div className="flex-grow">
+                    <h3 className="text-2xl">{level.title}</h3>
+                    <p className="font-body font-normal text-sm text-muted-foreground">{level.description}</p>
+                </div>
+                <div className="pr-2">
+                    {unlocked ? <Unlock className="h-5 w-5 text-primary" /> : <Lock className="h-5 w-5 text-muted-foreground" />}
+                </div>
+                </div>
+            </AccordionTrigger>
+            <AccordionContent className="pl-16 pr-4 pt-4 ml-2 border-l-2 border-primary/20">
+                <div className="space-y-4">
+                    {level.content.map((item, itemIndex) => (
+                        <div key={itemIndex} className="flex items-start gap-4">
+                            <div className="mt-1">
+                                {contentIcons[item.type]}
+                            </div>
+                            <p className="text-foreground/80 font-body">
+                                {item.value}
+                            </p>
                         </div>
-                        <p className="text-foreground/80 font-body">
-                            {item.value}
-                        </p>
-                    </div>
-                ))}
-            </div>
-            {moduleId === '2' && level.id === '2-3' && (
-              <Button asChild className="mt-6">
-                <Link href="/routine-generator">
-                  Criar Rotina Personalizada <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            )}
-          </AccordionContent>
-        </AccordionItem>
-      ))}
+                    ))}
+                </div>
+                {moduleId === '2' && level.id === '2-3' && (
+                <Button asChild className="mt-6">
+                    <Link href="/routine-generator">
+                    Criar Rotina Personalizada <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
+                )}
+
+                {!completed && (
+                     <Button onClick={() => handleCompleteLevel(level.id, index)} className="mt-6">
+                        Concluir Nível <CheckSquare className="ml-2 h-4 w-4" />
+                    </Button>
+                )}
+            </AccordionContent>
+            </AccordionItem>
+        )
+    })}
     </Accordion>
   );
 }
