@@ -19,12 +19,18 @@ export function DiaryClient() {
     const [entries, setEntries] = useState<DiaryEntry[]>([]);
     const [notes, setNotes] = useState('');
     const [photo, setPhoto] = useState<string | undefined>(undefined);
+    const [storageKey, setStorageKey] = useState<string | null>(null);
 
     useEffect(() => {
         try {
-            const savedEntries = localStorage.getItem('skinDiaryEntries');
-            if (savedEntries) {
-                setEntries(JSON.parse(savedEntries));
+            const username = sessionStorage.getItem('username');
+            if (username) {
+                const key = `${username}-skinDiaryEntries`;
+                setStorageKey(key);
+                const savedEntries = localStorage.getItem(key);
+                if (savedEntries) {
+                    setEntries(JSON.parse(savedEntries));
+                }
             }
         } catch (error) {
             console.error("Could not load diary entries from localStorage", error);
@@ -32,8 +38,9 @@ export function DiaryClient() {
     }, []);
 
     const saveEntries = (newEntries: DiaryEntry[]) => {
+        if (!storageKey) return;
         try {
-            localStorage.setItem('skinDiaryEntries', JSON.stringify(newEntries));
+            localStorage.setItem(storageKey, JSON.stringify(newEntries));
             setEntries(newEntries);
         } catch (error) {
             console.error("Could not save diary entries to localStorage", error);

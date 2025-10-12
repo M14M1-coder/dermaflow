@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -50,9 +50,34 @@ const dailyTasks: DailyTask[] = [
 
 export default function FinalChallengePage() {
   const [checkedTasks, setCheckedTasks] = useState<Record<number, boolean>>({});
+  const [storageKey, setStorageKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+        const username = sessionStorage.getItem('username');
+        if (username) {
+            const key = `${username}-checkedTasks`;
+            setStorageKey(key);
+            const savedProgress = localStorage.getItem(key);
+            if (savedProgress) {
+                setCheckedTasks(JSON.parse(savedProgress));
+            }
+        }
+    } catch (error) {
+        console.error("Could not load checked tasks from localStorage", error);
+    }
+  }, []);
 
   const handleCheckChange = (day: number, isChecked: boolean) => {
-    setCheckedTasks(prev => ({ ...prev, [day]: isChecked }));
+    const newCheckedTasks = { ...checkedTasks, [day]: isChecked };
+    setCheckedTasks(newCheckedTasks);
+    if (storageKey) {
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(newCheckedTasks));
+        } catch (error) {
+            console.error("Could not save checked tasks to localStorage", error);
+        }
+    }
   };
   
   const allTasksCompleted = Object.values(checkedTasks).filter(Boolean).length === dailyTasks.length;

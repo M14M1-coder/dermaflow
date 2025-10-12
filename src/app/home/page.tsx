@@ -21,17 +21,24 @@ export default function Home() {
     useEffect(() => {
         setIsClient(true);
         try {
-            const savedProgress = localStorage.getItem('unlockedModules');
-            if (savedProgress) {
-                setUnlockedModules(JSON.parse(savedProgress));
-            } else {
-                 // By default, only module 1 is unlocked
-                localStorage.setItem('unlockedModules', JSON.stringify({ '1': true }));
-            }
-            
-            const allDone = localStorage.getItem('allModulesCompleted');
-            if (allDone) {
-                setAllModulesCompleted(JSON.parse(allDone));
+            const username = sessionStorage.getItem('username');
+            if (username) {
+                const unlockedKey = `${username}-unlockedModules`;
+                const allCompletedKey = `${username}-allModulesCompleted`;
+
+                const savedProgress = localStorage.getItem(unlockedKey);
+                if (savedProgress) {
+                    setUnlockedModules(JSON.parse(savedProgress));
+                } else {
+                    // By default, only module 1 is unlocked
+                    localStorage.setItem(unlockedKey, JSON.stringify({ '1': true }));
+                    setUnlockedModules({ '1': true });
+                }
+                
+                const allDone = localStorage.getItem(allCompletedKey);
+                if (allDone) {
+                    setAllModulesCompleted(JSON.parse(allDone));
+                }
             }
 
         } catch (error) {

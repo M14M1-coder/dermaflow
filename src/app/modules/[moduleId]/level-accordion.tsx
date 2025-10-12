@@ -28,35 +28,50 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
     const router = useRouter();
     const [unlockedLevels, setUnlockedLevels] = useState<Record<string, boolean>>({});
     const [activeAccordionItem, setActiveAccordionItem] = useState<string | undefined>('item-0');
-
-
-    const storageKey = `module-${moduleId}-progress`;
+    const [storageKey, setStorageKey] = useState<string | null>(null);
+    const [username, setUsername] = useState<string | null>(null);
 
     useEffect(() => {
         try {
-            const savedProgress = localStorage.getItem(storageKey);
-            if (savedProgress) {
-                setUnlockedLevels(JSON.parse(savedProgress));
+            const user = sessionStorage.getItem('username');
+            setUsername(user);
+            if (user) {
+                const key = `${user}-module-${moduleId}-progress`;
+                setStorageKey(key);
+                const savedProgress = localStorage.getItem(key);
+                if (savedProgress) {
+                    setUnlockedLevels(JSON.parse(savedProgress));
+                } else {
+                    // Unlock the first level by default
+                    const initialProgress = { [levels[0].id]: true };
+                    setUnlockedLevels(initialProgress);
+                    localStorage.setItem(key, JSON.stringify(initialProgress));
+                }
             } else {
-                // Unlock the first level by default
-                setUnlockedLevels({ [levels[0].id]: true });
+                // Handle case where user is not logged in, maybe redirect or show message
+                setUnlockedLevels({ [levels[0].id]: true }); // Fallback for viewing without login
             }
         } catch (error) {
             console.error("Could not load progress from localStorage", error);
             setUnlockedLevels({ [levels[0].id]: true });
         }
-    }, [moduleId, levels, storageKey]);
+    }, [moduleId, levels]);
 
     const unlockNextModule = () => {
+        if (!username) return;
+
         const currentModuleIndex = modules.findIndex(m => m.id === moduleId);
         const nextModule = modules[currentModuleIndex + 1];
 
+        const unlockedModulesKey = `${username}-unlockedModules`;
+        const allCompletedKey = `${username}-allModulesCompleted`;
+
         if (nextModule) {
             try {
-                const savedUnlockedModules = localStorage.getItem('unlockedModules');
+                const savedUnlockedModules = localStorage.getItem(unlockedModulesKey);
                 const unlockedModules = savedUnlockedModules ? JSON.parse(savedUnlockedModules) : {};
                 const newUnlockedModules = { ...unlockedModules, [nextModule.id]: true };
-                localStorage.setItem('unlockedModules', JSON.stringify(newUnlockedModules));
+                localStorage.setItem(unlockedModulesKey, JSON.stringify(newUnlockedModules));
                 toast({
                     title: "Parabéns! Novo módulo liberado 🎉",
                     description: `Você desbloqueou o Módulo ${nextModule.id}: ${nextModule.title.split('–')[1].trim()}`,
@@ -70,7 +85,7 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
                 description: "Você completou todos os módulos. Incrível! 🚀",
             });
             try {
-                localStorage.setItem('allModulesCompleted', JSON.stringify(true));
+                localStorage.setItem(allCompletedKey, JSON.stringify(true));
             } catch (error) {
                 console.error("Could not save all modules completed status", error);
             }
@@ -78,6 +93,7 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
     }
 
     const handleCompleteLevel = (levelId: string, levelIndex: number) => {
+        if (!storageKey) return;
         const nextLevel = levels[levelIndex + 1];
         if (nextLevel) {
             const newProgress = { ...unlockedLevels, [nextLevel.id]: true };
@@ -105,7 +121,7 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
             });
             unlockNextModule();
             // Optional: Redirect back to home to see the unlocked module
-            setTimeout(() => router.push('/'), 2000);
+            setTimeout(() => router.push('/home'), 2000);
         }
     };
 
@@ -114,18 +130,23 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
     };
     
     const isLevelCompleted = (levelIndex: number) => {
+        if (!username) return false;
+        
+        const nextModule = modules[modules.findIndex(m => m.id === moduleId) + 1];
+        const allCompletedKey = `${username}-allModulesCompleted`;
+        const unlockedModulesKey = `${username}-unlockedModules`;
+
         if (levelIndex === levels.length - 1) { // Last level
-             const nextModule = modules[modules.findIndex(m => m.id === moduleId) + 1];
              if (!nextModule) { // It's the last level of the last module
                 try {
-                    const allDone = localStorage.getItem('allModulesCompleted');
+                    const allDone = localStorage.getItem(allCompletedKey);
                     return allDone ? JSON.parse(allDone) : false;
                 } catch {
                     return false;
                 }
              }
              try {
-                const savedUnlockedModules = localStorage.getItem('unlockedModules');
+                const savedUnlockedModules = localStorage.getItem(unlockedModulesKey);
                 if (savedUnlockedModules) {
                     return !!(JSON.parse(savedUnlockedModules)[nextModule.id]);
                 }

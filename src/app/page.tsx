@@ -21,9 +21,16 @@ export default function LoginPage() {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (password === 'limpeza') {
-      // In a real app, you'd handle auth state more securely (e.g., with contexts/tokens)
-      // For this case, we'll just navigate.
-      router.push('/home');
+      try {
+        sessionStorage.setItem('username', username);
+        router.push('/home');
+      } catch (error) {
+         toast({
+            title: 'Erro de Login',
+            description: 'Não foi possível salvar a sessão. Tente limpar os dados do seu navegador.',
+            variant: 'destructive',
+         });
+      }
     } else {
       toast({
         title: 'Senha incorreta',

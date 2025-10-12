@@ -20,6 +20,11 @@ export function MobileNav() {
   const router = useRouter();
 
   const handleLogout = () => {
+    try {
+        sessionStorage.removeItem('username');
+    } catch (error) {
+        console.error("Could not clear session storage", error);
+    }
     setOpen(false);
     router.push('/');
   }
