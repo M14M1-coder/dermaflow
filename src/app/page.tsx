@@ -66,7 +66,14 @@ export default function LoginPage() {
             <div className="absolute inset-0 bg-black/50" />
         </div>
         <Card className="relative z-10 w-full max-w-sm bg-card/90 backdrop-blur-sm border-2 border-black p-6">
-            <CardHeader className="text-center">
+             <CardHeader className="text-center items-center">
+                 <Image
+                    src="https://i.imgur.com/PjUjvEn.png"
+                    alt="Pele Livre Logo"
+                    width={250}
+                    height={250}
+                    className="object-contain mb-4"
+                />
                 <CardTitle>Seja bem-vindo (a)</CardTitle>
                 <CardDescription>Acesse sua conta para continuar sua jornada.</CardDescription>
             </CardHeader>
