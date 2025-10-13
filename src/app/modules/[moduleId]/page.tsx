@@ -26,7 +26,7 @@ export default async function ModulePage({ params }: ModulePageProps) {
   return (
     <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
       <header className="mb-12">
-        <div className="relative w-full h-64 rounded-lg overflow-hidden mb-8 shadow-lg">
+        <div className="relative w-full h-64 rounded-lg overflow-hidden mb-8 shadow-lg border-2 border-primary">
             <Image
                 src={module.image.imageUrl}
                 alt={module.image.description}
