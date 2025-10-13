@@ -16,8 +16,9 @@ export async function generateStaticParams() {
     }));
 }
 
-export default async function ModulePage({ params }: ModulePageProps) {
-  const module = modules.find((mod) => mod.id === params.moduleId);
+export default function ModulePage({ params }: ModulePageProps) {
+  const { moduleId } = params;
+  const module = modules.find((mod) => mod.id === moduleId);
 
   if (!module) {
     notFound();
