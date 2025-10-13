@@ -126,7 +126,7 @@ export default function Home() {
             
             return (
               <ModuleWrapper
-                href={unlocked ? `/modules/${mod.id}`: ''}
+                href={unlocked ? `/modules/${mod.id}`: '#'}
                 key={mod.id}
                 onClick={() => handleModuleClick(unlocked)}
                 className={cn(!unlocked && "cursor-pointer")}
