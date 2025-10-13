@@ -4,19 +4,37 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Lock, Unlock, PartyPopper, TrendingUp } from 'lucide-react';
+import { ArrowRight, Lock, Unlock, PartyPopper } from 'lucide-react';
 import { modules } from '@/lib/modules-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+import { AnimatePresence, motion } from 'framer-motion';
+
+const motivationalPhrases = [
+    'Sua pele reflete o cuidado que você tem com você 💧',
+    'Um dia de cuidado é um passo pra pele dos seus sonhos 🌿',
+    'A constância é o segredo da transformação ✨',
+    'Você está cuidando do que realmente importa.',
+    'Beleza natural vem de dentro pra fora.',
+];
 
 export default function Home() {
     const [unlockedModules, setUnlockedModules] = useState<Record<string, boolean>>({ '1': true });
     const [allModulesCompleted, setAllModulesCompleted] = useState(false);
     const [isClient, setIsClient] = useState(false);
     const [showLockedDialog, setShowLockedDialog] = useState(false);
+    const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
+
+    useEffect(() => {
+        const phraseInterval = setInterval(() => {
+            setCurrentPhraseIndex((prevIndex) => (prevIndex + 1) % motivationalPhrases.length);
+        }, 7000); // Change phrase every 7 seconds
+
+        return () => clearInterval(phraseInterval);
+    }, []);
 
     useEffect(() => {
         setIsClient(true);
@@ -63,8 +81,22 @@ export default function Home() {
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
           Método Natural Anti-Acne
         </h1>
+         <div className="mt-4 h-6 text-center">
+            <AnimatePresence mode="wait">
+                <motion.p
+                    key={currentPhraseIndex}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.7, ease: 'easeInOut' }}
+                    className="text-foreground/70 italic text-lg"
+                >
+                    {motivationalPhrases[currentPhraseIndex]}
+                </motion.p>
+            </AnimatePresence>
+        </div>
         <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
-          Escolha seu módulo e comece sua transformação 🌿
+          Escolha seu módulo e comece sua transformação
         </p>
       </header>
       
