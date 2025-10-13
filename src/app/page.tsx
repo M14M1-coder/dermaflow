@@ -57,7 +57,7 @@ export default function LoginPage() {
             <div className="flex justify-center items-center mb-4">
                  <Leaf className="h-8 w-8 text-primary" />
             </div>
-          <CardTitle>Bem-vindo(a) de volta!</CardTitle>
+          <CardTitle>Seja bem-vindo (a)</CardTitle>
           <CardDescription>Acesse sua conta para continuar sua jornada.</CardDescription>
         </CardHeader>
         <CardContent>
