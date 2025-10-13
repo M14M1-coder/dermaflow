@@ -75,16 +75,7 @@ export default function Home() {
 
   return (
     <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-      <header className="text-center mb-12">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-          Método Natural Anti-Acne
-        </h1>
-        <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
-          Escolha seu módulo e comece sua transformação 🌿
-        </p>
-      </header>
-      
-        <div className="h-10 mb-8 flex items-center justify-center">
+       <div className="h-10 mb-4 flex items-center justify-center">
             <AnimatePresence mode="wait">
                 <motion.p
                     key={currentPhraseIndex}
@@ -98,7 +89,15 @@ export default function Home() {
                 </motion.p>
             </AnimatePresence>
         </div>
-
+      <header className="text-center mb-12">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+          Método Natural Anti-Acne
+        </h1>
+        <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
+          Escolha seu módulo e comece sua transformação 🌿
+        </p>
+      </header>
+      
       {isClient && allModulesCompleted && (
           <Card className="mb-8 bg-gradient-to-br from-primary/80 to-secondary/80 text-primary-foreground border-2 border-primary shadow-2xl transform hover:scale-[1.02] transition-transform duration-300">
             <Link href="/final-challenge">
