@@ -68,7 +68,7 @@ export default function LoginPage() {
         </div>
         <Card className="relative z-10 w-full max-w-sm bg-card/90 backdrop-blur-sm border-2 border-black p-6">
             <div className="flex flex-col items-center justify-center">
-                <Logo className="h-16 w-16 mb-4" />
+                <Logo className="h-20 w-20 mb-4" />
                 <CardHeader className="text-center p-0">
                     <CardTitle>Seja bem-vindo (a)</CardTitle>
                     <CardDescription>Acesse sua conta para continuar sua jornada.</CardDescription>
