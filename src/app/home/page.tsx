@@ -69,15 +69,16 @@ export default function Home() {
         return !!unlockedModules[moduleId];
     }
 
-    const handleModuleClick = (unlocked: boolean) => {
+    const handleModuleClick = (e: React.MouseEvent, unlocked: boolean) => {
         if (!unlocked) {
+            e.preventDefault();
             setShowLockedDialog(true);
         }
     }
 
   return (
     <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-      <header className="text-center mb-12">
+      <header className="text-center mb-8">
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
           Método Natural Anti-Acne
         </h1>
@@ -95,9 +96,6 @@ export default function Home() {
                 </motion.p>
             </AnimatePresence>
         </div>
-        <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
-          Escolha seu módulo e comece sua transformação
-        </p>
       </header>
       
       {isClient && allModulesCompleted && (
@@ -119,16 +117,19 @@ export default function Home() {
           </Card>
       )}
 
+      <p className="text-center text-lg text-foreground/80 max-w-2xl mx-auto mb-12">
+        Escolha seu módulo e comece sua transformação
+      </p>
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {modules.map((mod) => {
             const unlocked = isModuleUnlocked(mod.id);
-            const ModuleWrapper = unlocked ? Link : 'div';
             
             return (
-              <ModuleWrapper
+              <Link
                 href={unlocked ? `/modules/${mod.id}`: '#'}
                 key={mod.id}
-                onClick={() => handleModuleClick(unlocked)}
+                onClick={(e) => handleModuleClick(e, unlocked)}
                 className={cn(!unlocked && "cursor-pointer")}
               >
                   <Card className={cn(
@@ -167,7 +168,7 @@ export default function Home() {
                         </div>
                     </CardContent>
                   </Card>
-              </ModuleWrapper>
+              </Link>
         )})}
       </div>
       
