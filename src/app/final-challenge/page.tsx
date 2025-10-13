@@ -7,6 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { cn } from '@/lib/utils';
 import { PartyPopper } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 interface DailyTask {
   day: number;
@@ -80,6 +81,17 @@ export default function FinalChallengePage() {
     }
   };
   
+  const handleResetChallenge = () => {
+    setCheckedTasks({});
+    if (storageKey) {
+        try {
+            localStorage.setItem(storageKey, JSON.stringify({}));
+        } catch (error) {
+            console.error("Could not reset checked tasks in localStorage", error);
+        }
+    }
+  };
+
   const allTasksCompleted = Object.values(checkedTasks).filter(Boolean).length === dailyTasks.length;
 
   return (
@@ -103,7 +115,8 @@ export default function FinalChallengePage() {
                  <div className="p-6 mb-6 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-lg text-center animate-in fade-in-50">
                     <PartyPopper className="h-12 w-12 text-primary mx-auto mb-4" />
                     <h3 className="text-2xl font-bold">Parabéns!</h3>
-                    <p className="text-muted-foreground">Você completou o desafio final e deu um passo gigante na sua jornada por uma pele livre e saudável!</p>
+                    <p className="text-muted-foreground mb-4">Você completou o desafio final e deu um passo gigante na sua jornada por uma pele livre e saudável!</p>
+                    <Button variant="outline" onClick={handleResetChallenge}>Recomeçar Desafio</Button>
                  </div>
             )}
           <Accordion type="single" collapsible className="w-full">
