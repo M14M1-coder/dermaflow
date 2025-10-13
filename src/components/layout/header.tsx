@@ -6,10 +6,10 @@ import { usePathname } from 'next/navigation';
 import { Leaf, BookUser, Home, TrendingUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { MobileNav } from './mobile-nav';
+import { Button } from '../ui/button';
 
 const navLinks = [
   { href: '/home', label: 'Início', icon: Home },
-  { href: '/progress', label: 'Meu Progresso', icon: TrendingUp },
   { href: '/diary', label: 'Diário da Pele', icon: BookUser },
 ];
 
@@ -47,7 +47,13 @@ export function Header() {
             ))}
           </nav>
         </div>
-        <div className="flex flex-1 items-center justify-end">
+        <div className="flex flex-1 items-center justify-end gap-2">
+           <Button asChild variant="outline" size="sm" className="hidden md:inline-flex">
+              <Link href="/progress">
+                  <TrendingUp className="mr-2 h-4 w-4" />
+                  Meu Progresso
+              </Link>
+          </Button>
           <MobileNav />
         </div>
       </div>

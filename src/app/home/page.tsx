@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -65,14 +66,6 @@ export default function Home() {
         <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
           Escolha seu módulo e comece sua transformação 🌿
         </p>
-          <div className="mt-6">
-              <Button asChild variant="outline">
-                  <Link href="/progress">
-                      <TrendingUp className="mr-2 h-4 w-4" />
-                      Ver Progresso
-                  </Link>
-              </Button>
-          </div>
       </header>
       
       {isClient && allModulesCompleted && (
