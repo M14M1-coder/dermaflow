@@ -11,8 +11,8 @@ interface LogoProps {
 export function Logo({ className, ...props }: LogoProps) {
   return (
     <motion.div
-      initial={{ scale: 1 }}
-      animate={{ scale: [1, 1.05, 1] }}
+      initial={{ opacity: 1 }}
+      animate={{ opacity: [1, 0.7, 1] }}
       transition={{
         duration: 2.5,
         ease: 'easeInOut',
