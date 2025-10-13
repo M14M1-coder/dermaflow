@@ -132,8 +132,8 @@ export default function Home() {
                 className={cn(!unlocked && "cursor-pointer")}
               >
                   <Card className={cn(
-                      "flex flex-col h-full overflow-hidden shadow-lg transition-all duration-300 ease-in-out bg-card border-2 border-primary",
-                      unlocked ? "hover:shadow-xl" : "opacity-70"
+                      "flex flex-col h-full overflow-hidden shadow-lg transition-all duration-300 ease-in-out bg-card border-2 border-primary transform",
+                      unlocked ? "hover:shadow-xl hover:scale-[1.02]" : "opacity-70"
                       )}>
                     <CardHeader className="p-0">
                        <div className="relative h-48 w-full">
