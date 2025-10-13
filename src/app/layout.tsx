@@ -1,4 +1,6 @@
 
+'use client';
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
@@ -6,24 +8,31 @@ import { Header } from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
 import Image from 'next/image';
 import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
+import { usePathname } from 'next/navigation';
 
-
-export const metadata: Metadata = {
-  title: 'Pele Livre – Método Natural Anti-Acne',
-  description: 'Elimine acnes de forma 100% natural.',
-  icons: {
-    icon: '/favicon.ico',
-  },
-};
+// Metadata is not supported in client components, but we can keep it for static analysis
+// or move it to a server component parent if needed.
+// export const metadata: Metadata = {
+//   title: 'Pele Livre – Método Natural Anti-Acne',
+//   description: 'Elimine acnes de forma 100% natural.',
+//   icons: {
+//     icon: '/favicon.ico',
+//   },
+// };
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = usePathname();
+
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        <title>Pele Livre – Método Natural Anti-Acne</title>
+        <meta name="description" content="Elimine acnes de forma 100% natural." />
+        <link rel="icon" href="/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
@@ -46,7 +55,7 @@ export default function RootLayout({
             <main className="flex-1">
                  <AnimatePresence mode="wait">
                     <motion.div
-                        key={Math.random()} // Note: a better key might be needed depending on router
+                        key={pathname}
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
