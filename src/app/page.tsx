@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Eye, EyeOff, Leaf } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -17,13 +18,16 @@ export default function LoginPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [passwordStatus, setPasswordStatus] = useState<'idle' | 'error' | 'success'>('idle');
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (password === 'limpeza') {
+      setPasswordStatus('success');
       try {
         sessionStorage.setItem('username', username);
-        router.push('/home');
+        // Delay navigation slightly to show success state
+        setTimeout(() => router.push('/home'), 500);
       } catch (error) {
          toast({
             title: 'Erro de Login',
@@ -32,6 +36,8 @@ export default function LoginPage() {
          });
       }
     } else {
+      setPasswordStatus('error');
+      setTimeout(() => setPasswordStatus('idle'), 500); // Reset after animation
       toast({
         title: 'Senha incorreta',
         description: 'Por favor, verifique a senha e tente novamente.',
@@ -39,6 +45,13 @@ export default function LoginPage() {
       });
     }
   };
+  
+  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPassword(e.target.value);
+    if (passwordStatus !== 'idle') {
+        setPasswordStatus('idle');
+    }
+  }
 
   return (
     <div className="relative flex min-h-screen items-center justify-center px-4">
@@ -79,8 +92,12 @@ export default function LoginPage() {
                   id="password"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={handlePasswordChange}
                   required
+                  className={cn({
+                    'border-destructive animate-shake': passwordStatus === 'error',
+                    'border-primary': passwordStatus === 'success',
+                  })}
                 />
                 <Button
                   type="button"
