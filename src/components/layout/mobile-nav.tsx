@@ -4,15 +4,17 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, Leaf, LogOut, BookUser, Home, TrendingUp, Flower } from 'lucide-react';
+import { Menu, LogOut, BookUser, Home, TrendingUp, Flower, Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import { Logo } from './logo';
 
 const navLinks = [
     { href: '/home', label: 'Início', icon: Home},
     { href: '/progress', label: 'Meu Progresso', icon: TrendingUp },
     { href: '/diary', label: 'Diário da Pele', icon: BookUser },
+    { href: '/routine-generator', label: 'Gerador de Rotina', icon: Bot },
     { href: '/relax', label: 'Modo Relaxar', icon: Flower },
 ];
 
@@ -42,7 +44,7 @@ export function MobileNav() {
       <SheetContent side="left" className="w-[260px] sm:w-[280px] bg-background flex flex-col p-0">
         <div className="flex flex-col h-full">
             <div className="flex items-center gap-2 px-4 py-5 border-b">
-                <Leaf className="h-6 w-6 text-primary" />
+                <Logo />
                 <span className="font-headline text-lg font-bold">Pele Livre</span>
             </div>
           <nav className="flex flex-col gap-1 p-4">

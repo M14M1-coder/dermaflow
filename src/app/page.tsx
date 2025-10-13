@@ -7,10 +7,11 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Eye, EyeOff, Leaf } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import { Logo } from '@/components/layout/logo';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -68,7 +69,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-sm z-10 bg-card/90 backdrop-blur-sm border-2 border-black">
         <CardHeader className="text-center">
             <div className="flex justify-center items-center mb-4">
-                 <Leaf className="h-8 w-8 text-primary" />
+                 <Logo className="h-10 w-10" />
             </div>
           <CardTitle>Seja bem-vindo (a)</CardTitle>
           <CardDescription>Acesse sua conta para continuar sua jornada.</CardDescription>
