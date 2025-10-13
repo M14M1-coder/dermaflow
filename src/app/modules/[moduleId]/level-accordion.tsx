@@ -172,8 +172,13 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
         const completed = isLevelCompleted(index);
 
         return (
-            <AccordionItem value={`item-${index}`} key={level.id} disabled={!unlocked}>
-            <AccordionTrigger className="text-xl hover:no-underline disabled:opacity-50 disabled:cursor-not-allowed" disabled={!unlocked}>
+            <AccordionItem 
+                value={`item-${index}`} 
+                key={level.id} 
+                disabled={!unlocked}
+                className="mb-4 rounded-lg border-2 border-primary bg-card/80 overflow-hidden last:mb-0"
+            >
+            <AccordionTrigger className="text-xl hover:no-underline disabled:opacity-50 disabled:cursor-not-allowed p-4 data-[state=open]:border-b-2 data-[state=open]:border-primary" disabled={!unlocked}>
                 <div className="flex items-center gap-4 text-left w-full">
                 <div className={cn(
                     "flex h-12 w-12 items-center justify-center rounded-full text-secondary-foreground font-bold text-lg flex-shrink-0",
@@ -190,7 +195,7 @@ export function LevelAccordion({ levels, moduleId }: LevelAccordionProps) {
                 </div>
                 </div>
             </AccordionTrigger>
-            <AccordionContent className="pl-16 pr-4 pt-4 ml-2 border-l-2 border-primary/20">
+            <AccordionContent className="p-6 pt-4 bg-background">
                 <div className="space-y-4">
                     {level.content.map((item, itemIndex) => (
                         <div key={itemIndex} className="flex items-start gap-4">

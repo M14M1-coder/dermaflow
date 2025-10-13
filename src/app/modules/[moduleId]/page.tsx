@@ -47,11 +47,7 @@ export default async function ModulePage({ params }: ModulePageProps) {
         </div>
       </header>
       
-      <Card className="shadow-lg bg-card">
-        <CardContent className="p-6">
-            <LevelAccordion levels={module.levels} moduleId={module.id} />
-        </CardContent>
-      </Card>
+      <LevelAccordion levels={module.levels} moduleId={module.id} />
     </div>
   );
 }
