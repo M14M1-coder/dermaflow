@@ -11,22 +11,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
-import { AnimatePresence, motion } from 'framer-motion';
-
-const motivationalPhrases = [
-    'Sua pele reflete o cuidado que você tem com você 💧',
-    'Um dia de cuidado é um passo pra pele dos seus sonhos 🌿',
-    'A constância é o segredo da transformação ✨',
-    'Você está cuidando do que realmente importa.',
-    'Beleza natural vem de dentro pra fora.',
-];
 
 export default function Home() {
     const [unlockedModules, setUnlockedModules] = useState<Record<string, boolean>>({ '1': true });
     const [allModulesCompleted, setAllModulesCompleted] = useState(false);
     const [isClient, setIsClient] = useState(false);
     const [showLockedDialog, setShowLockedDialog] = useState(false);
-    const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
 
     useEffect(() => {
         setIsClient(true);
@@ -54,12 +44,6 @@ export default function Home() {
         } catch (error) {
             console.error("Could not load progress from localStorage", error);
         }
-
-        const phraseInterval = setInterval(() => {
-            setCurrentPhraseIndex((prevIndex) => (prevIndex + 1) % motivationalPhrases.length);
-        }, 7000); // Change phrase every 7 seconds
-
-        return () => clearInterval(phraseInterval);
     }, []);
 
     const isModuleUnlocked = (moduleId: string) => {
@@ -75,20 +59,6 @@ export default function Home() {
 
   return (
     <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-       <div className="h-10 mb-4 flex items-center justify-center">
-            <AnimatePresence mode="wait">
-                <motion.p
-                    key={currentPhraseIndex}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.7, ease: 'easeInOut' }}
-                    className="text-center text-foreground/70 italic text-md"
-                >
-                    "{motivationalPhrases[currentPhraseIndex]}"
-                </motion.p>
-            </AnimatePresence>
-        </div>
       <header className="text-center mb-12">
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
           Método Natural Anti-Acne
