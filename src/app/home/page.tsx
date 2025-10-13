@@ -1,10 +1,9 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Lock, Unlock, PartyPopper } from 'lucide-react';
+import { ArrowRight, Lock, Unlock, PartyPopper, TrendingUp } from 'lucide-react';
 import { modules } from '@/lib/modules-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -66,6 +65,14 @@ export default function Home() {
         <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
           Escolha seu módulo e comece sua transformação 🌿
         </p>
+          <div className="mt-6">
+              <Button asChild variant="outline">
+                  <Link href="/progress">
+                      <TrendingUp className="mr-2 h-4 w-4" />
+                      Ver Progresso
+                  </Link>
+              </Button>
+          </div>
       </header>
       
       {isClient && allModulesCompleted && (

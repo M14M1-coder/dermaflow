@@ -3,12 +3,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Leaf, BookUser, Home } from 'lucide-react';
+import { Leaf, BookUser, Home, TrendingUp } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { MobileNav } from './mobile-nav';
 
 const navLinks = [
   { href: '/home', label: 'Início', icon: Home },
+  { href: '/progress', label: 'Meu Progresso', icon: TrendingUp },
   { href: '/diary', label: 'Diário da Pele', icon: BookUser },
 ];
 

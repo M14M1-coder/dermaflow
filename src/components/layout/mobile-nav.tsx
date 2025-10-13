@@ -4,13 +4,14 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Menu, Leaf, LogOut, BookUser, Home } from 'lucide-react';
+import { Menu, Leaf, LogOut, BookUser, Home, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
     { href: '/home', label: 'Início', icon: Home},
+    { href: '/progress', label: 'Meu Progresso', icon: TrendingUp },
     { href: '/diary', label: 'Diário da Pele', icon: BookUser },
 ];
 
