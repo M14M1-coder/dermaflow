@@ -14,7 +14,6 @@ const navLinks = [
     { href: '/home', label: 'Início', icon: Home},
     { href: '/progress', label: 'Meu Progresso', icon: TrendingUp },
     { href: '/diary', label: 'Diário da Pele', icon: BookUser },
-    { href: '/routine-generator', label: 'Gerador de Rotina', icon: Bot },
     { href: '/relax', label: 'Modo Relaxar', icon: Flower },
 ];
 

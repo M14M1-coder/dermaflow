@@ -14,7 +14,6 @@ import { Logo } from './logo';
 const navLinks = [
   { href: '/home', label: 'Início', icon: Home },
   { href: '/diary', label: 'Diário da Pele', icon: BookUser },
-  { href: '/routine-generator', label: 'Gerador de Rotina', icon: Flower },
 ];
 
 const motivationalPhrases = [
