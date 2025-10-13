@@ -70,8 +70,8 @@ export default function LoginPage() {
                  <Image
                     src="https://i.imgur.com/PjUjvEn.png"
                     alt="Pele Livre Logo"
-                    width={250}
-                    height={250}
+                    width={100}
+                    height={100}
                     className="object-contain mb-4"
                 />
                 <CardTitle>Seja bem-vindo (a)</CardTitle>
