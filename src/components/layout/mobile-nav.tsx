@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Menu, LogOut, BookUser, Home, TrendingUp, Flower, Bot } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { Logo } from './logo';
 
@@ -41,7 +41,9 @@ export function MobileNav() {
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="w-[260px] sm:w-[280px] bg-background flex flex-col p-0">
-        <div className="flex flex-col h-full">
+        <SheetHeader className="flex flex-col h-full">
+            <SheetTitle className="sr-only">Menu de Navegação</SheetTitle>
+            <SheetDescription className="sr-only">Navegue pelas seções do aplicativo ou saia da sua conta.</SheetDescription>
             <div className="flex items-center gap-2 px-4 py-5 border-b">
                 <Logo />
                 <span className="font-headline text-lg font-bold">Pele Livre</span>
@@ -71,7 +73,7 @@ export function MobileNav() {
                 Sair do App
               </Button>
           </div>
-        </div>
+        </SheetHeader>
       </SheetContent>
     </Sheet>
   );
