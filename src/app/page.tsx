@@ -55,7 +55,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-4">
+    <div className="relative flex min-h-screen flex-col items-center justify-center px-4">
         <div className="absolute inset-0 z-0">
             <Image
                 src="https://i.imgur.com/9DOYikW.png"
@@ -66,58 +66,58 @@ export default function LoginPage() {
             />
             <div className="absolute inset-0 bg-black/50" />
         </div>
-      <Card className="w-full max-w-sm z-10 bg-card/90 backdrop-blur-sm border-2 border-black">
-        <CardHeader className="text-center">
-            <div className="flex justify-center items-center mb-4">
-                 <Logo className="h-20 w-20" />
-            </div>
-          <CardTitle>Seja bem-vindo (a)</CardTitle>
-          <CardDescription>Acesse sua conta para continuar sua jornada.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="username">Nome de usuário</Label>
-              <Input
-                id="username"
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Senha</Label>
-              <div className="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={handlePasswordChange}
-                  required
-                  className={cn({
-                    'border-destructive animate-shake': passwordStatus === 'error',
-                    'border-primary': passwordStatus === 'success',
-                  })}
-                />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  <span className="sr-only">{showPassword ? 'Esconder senha' : 'Mostrar senha'}</span>
-                </Button>
-              </div>
-            </div>
-            <Button type="submit" className="w-full">
-              Entrar
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+        <div className="relative z-10 flex flex-col items-center">
+            <Logo className="h-24 w-24 mb-6" />
+            <Card className="w-full max-w-sm bg-card/90 backdrop-blur-sm border-2 border-black">
+                <CardHeader className="text-center">
+                <CardTitle>Seja bem-vindo (a)</CardTitle>
+                <CardDescription>Acesse sua conta para continuar sua jornada.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                <form onSubmit={handleLogin} className="space-y-4">
+                    <div className="space-y-2">
+                    <Label htmlFor="username">Nome de usuário</Label>
+                    <Input
+                        id="username"
+                        type="text"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        required
+                    />
+                    </div>
+                    <div className="space-y-2">
+                    <Label htmlFor="password">Senha</Label>
+                    <div className="relative">
+                        <Input
+                        id="password"
+                        type={showPassword ? 'text' : 'password'}
+                        value={password}
+                        onChange={handlePasswordChange}
+                        required
+                        className={cn({
+                            'border-destructive animate-shake': passwordStatus === 'error',
+                            'border-primary': passwordStatus === 'success',
+                        })}
+                        />
+                        <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7"
+                        onClick={() => setShowPassword(!showPassword)}
+                        >
+                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        <span className="sr-only">{showPassword ? 'Esconder senha' : 'Mostrar senha'}</span>
+                        </Button>
+                    </div>
+                    </div>
+                    <Button type="submit" className="w-full">
+                    Entrar
+                    </Button>
+                </form>
+                </CardContent>
+            </Card>
+        </div>
     </div>
   );
 }
