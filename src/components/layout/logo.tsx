@@ -6,15 +6,17 @@ import { cn } from '@/lib/utils';
 
 interface LogoProps {
   className?: string;
+  width?: number;
+  height?: number;
 }
 
-export function Logo({ className, ...props }: LogoProps) {
+export function Logo({ className, width = 40, height = 40, ...props }: LogoProps) {
   return (
     <motion.div
       initial={{ opacity: 1 }}
-      animate={{ opacity: [1, 0.7, 1] }}
+      animate={{ opacity: [1, 0, 1] }}
       transition={{
-        duration: 2.5,
+        duration: 3,
         ease: 'easeInOut',
         repeat: Infinity,
         repeatType: 'loop',
@@ -25,8 +27,8 @@ export function Logo({ className, ...props }: LogoProps) {
       <Image
         src="https://i.imgur.com/PjUjvEn.png"
         alt="Pele Livre Logo"
-        width={40}
-        height={40}
+        width={width}
+        height={height}
         className="object-contain"
       />
     </motion.div>
