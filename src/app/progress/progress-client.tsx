@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -6,6 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { modules } from '@/lib/modules-data';
 import { Target, Trophy } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface ModuleProgress {
   moduleId: string;
@@ -102,7 +104,7 @@ export function ProgressClient() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
-        <Card>
+        <Card className="border-2 border-primary">
             <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                     <Trophy className="text-primary" />
@@ -124,7 +126,7 @@ export function ProgressClient() {
         </Card>
 
         {challengeProgress && (
-            <Card>
+            <Card className="border-2 border-primary">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                         <Target className="text-primary" />
