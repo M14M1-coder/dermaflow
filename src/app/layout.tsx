@@ -5,6 +5,8 @@ import { cn } from '@/lib/utils';
 import { Header } from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
 import Image from 'next/image';
+import { MotionConfig } from "framer-motion"
+
 
 export const metadata: Metadata = {
   title: 'Pele Livre – Método Natural Anti-Acne',
@@ -38,11 +40,13 @@ export default function RootLayout({
           />
           <div className="absolute inset-0 bg-background/80" />
         </div>
-        <div className="relative flex min-h-screen flex-col">
-          <Header />
-          <main className="flex-1">{children}</main>
-        </div>
-        <Toaster />
+        <MotionConfig reducedMotion="user">
+          <div className="relative flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+          </div>
+          <Toaster />
+        </MotionConfig>
       </body>
     </html>
   );
