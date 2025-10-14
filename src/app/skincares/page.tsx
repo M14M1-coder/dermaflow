@@ -38,7 +38,7 @@ const videos = [
     description: 'Aprenda o que é realmente essencial para fazer escolhas inteligentes e eficazes na hora de comprar seus produtos.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/o_H-e1Jg-uE',
+    embedUrl: 'https://player.vimeo.com/video/1127349576',
     title: 'Quando começar a fazer skincare (cuidados com a pele)?',
     description: 'Um guia completo de ingredientes naturais para tratar a acne e clarear manchas.'
   },
