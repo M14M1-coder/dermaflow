@@ -4,6 +4,7 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Logo } from './logo';
+import { cn } from '@/lib/utils';
 
 interface SplashScreenProps {
   useBlueDrops?: boolean;
@@ -30,7 +31,10 @@ export function SplashScreen({ useBlueDrops = false }: SplashScreenProps) {
           data-ai-hint="natural plants background"
           priority
         />
-        <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
+        <div className={cn(
+          "absolute inset-0 backdrop-blur-sm",
+          useBlueDrops ? "bg-background/50" : "bg-background/80"
+        )} />
       </div>
       <div className="relative z-10">
         <Logo width={150} height={150} />
