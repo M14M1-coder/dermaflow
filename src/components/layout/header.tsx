@@ -13,7 +13,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 const navLinks = [
   { href: '/home', label: 'Início', icon: Home },
   { href: '/diary', label: 'Diário da Pele', icon: BookUser },
-  { href: '/skincares', label: 'Skincares', icon: Youtube },
+  { href: '/skincares', label: 'Skincares e Dicas', icon: Youtube },
   { href: '/relax', label: 'Modo Relaxar', icon: Flower },
   { href: '/about', label: 'Sobre o Aplicativo', icon: Bot },
 ];

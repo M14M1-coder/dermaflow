@@ -59,7 +59,7 @@ export default function SkincaresPage() {
     <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
       <header className="text-center mb-12">
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          Videoteca Skincare
+          Skincares e Dicas
         </h1>
         <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto">
           Aprenda com especialistas e aprimore sua rotina com as melhores dicas de cuidados para a pele.
