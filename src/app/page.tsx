@@ -76,6 +76,7 @@ export default function LoginPage() {
                     fill
                     className="object-cover"
                     data-ai-hint="skincare woman"
+                    priority
                 />
                 <div className="absolute inset-0 bg-black/60" />
             </div>
