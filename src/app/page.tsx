@@ -80,7 +80,7 @@ export default function LoginPage() {
                 />
                 <div className="absolute inset-0 bg-black/60" />
             </div>
-            <Card className="relative z-10 w-full max-w-xs overflow-hidden border-black/20 bg-transparent shadow-2xl ring-1 ring-white/50">
+            <Card className="relative z-10 w-full max-w-xs overflow-hidden border-black/20 bg-transparent shadow-[0_0_15px_rgba(255,255,255,0.8)]">
                  <div className="absolute inset-0 z-0">
                     <Image
                         src="https://i.imgur.com/BBJe2YX.png"
