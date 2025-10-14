@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookUser, Home, TrendingUp, Flower, Bot } from 'lucide-react';
+import { BookUser, Home, TrendingUp, Flower, Bot, Youtube } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { MobileNav } from './mobile-nav';
 import { Button } from '../ui/button';
@@ -13,6 +13,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 const navLinks = [
   { href: '/home', label: 'Início', icon: Home },
   { href: '/diary', label: 'Diário da Pele', icon: BookUser },
+  { href: '/skincares', label: 'Skincares', icon: Youtube },
   { href: '/relax', label: 'Modo Relaxar', icon: Flower },
   { href: '/about', label: 'Sobre o Aplicativo', icon: Bot },
 ];
