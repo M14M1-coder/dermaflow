@@ -34,7 +34,7 @@ const videos = [
   },
   {
     embedUrl: 'https://player.vimeo.com/video/1127346870?title=0',
-    title: 'Como Fazer Máscaras Caseiras para Acne',
+    title: 'NÃO COMPRE seus produtos de skincare ANTES de ver esse vídeo',
     description: 'Aprenda receitas de máscaras naturais e potentes para secar espinhas.'
   },
   {
