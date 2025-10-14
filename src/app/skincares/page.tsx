@@ -43,7 +43,7 @@ const videos = [
     description: 'Um guia completo de ingredientes naturais para tratar a acne e clarear manchas.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/6X_g3ag1p-A?title=0',
+    embedUrl: 'https://player.vimeo.com/video/1127348557?title=0',
     title: 'APRENDA como MONTAR uma ROTINA de CUIDADOS com a PELE',
     description: 'Dicas práticas para uma rotina de cuidados faciais noturna com produtos naturais.'
   },
