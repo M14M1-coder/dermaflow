@@ -14,7 +14,7 @@ export default function AboutPage() {
         </p>
       </header>
       
-      <Card className="max-w-3xl mx-auto shadow-lg border-2 border-primary/20">
+      <Card className="max-w-3xl mx-auto shadow-lg border-2 border-primary">
         <CardHeader>
           <CardTitle className="text-2xl">Nossa Filosofia</CardTitle>
           <CardDescription>Acreditamos que a verdadeira beleza vem de dentro e reflete um corpo e mente em equilíbrio.</CardDescription>
