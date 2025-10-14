@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Bot, Zap, Heart } from 'lucide-react';
+import { Zap, Heart, Leaf } from 'lucide-react';
 
 export default function AboutPage() {
   return (
@@ -44,12 +44,12 @@ export default function AboutPage() {
           </div>
            <div className="flex items-start gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
-              <Bot className="h-6 w-6" />
+              <Leaf className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-semibold">Construído com IA</h3>
+              <h3 className="font-semibold">Ciência e Natureza</h3>
               <p className="text-muted-foreground">
-                Este aplicativo foi desenvolvido com o auxílio de inteligência artificial para criar uma experiência de usuário rica, conteúdo relevante e um design intuitivo, acelerando o processo de criação.
+                Combinamos a sabedoria de ingredientes naturais, usados há gerações, com uma abordagem moderna para criar um método eficaz e seguro para a sua pele.
               </p>
             </div>
           </div>
