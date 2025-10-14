@@ -83,7 +83,7 @@ export default function LoginPage() {
             <Card className="relative z-10 w-full max-w-xs overflow-hidden border-2 border-black/80 shadow-[0_0_25px_5px_hsl(var(--ring)/0.6)]">
                  <div className="absolute inset-0 z-0">
                     <Image
-                        src="https://i.imgur.com/lFhOW1A.png"
+                        src="https://i.imgur.com/peOmkx7.png"
                         alt="Fundo do card de login com elementos naturais"
                         fill
                         className="object-cover"
