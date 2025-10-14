@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -68,7 +69,7 @@ export default function LoginPage() {
         <Card className="relative z-10 w-full max-w-sm border-2 border-black overflow-hidden">
              <div className="absolute inset-0 z-0">
                 <Image
-                    src="https://i.imgur.com/V6Fooco.png"
+                    src="https://i.imgur.com/EHcCJAU.png"
                     alt="Fundo do card de login com elementos naturais"
                     fill
                     className="object-cover"
