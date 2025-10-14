@@ -28,16 +28,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(pathname === '/');
 
   useEffect(() => {
-    // Simulate loading time for the splash screen
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 3000); // 3 seconds
+    if (pathname === '/') {
+      const timer = setTimeout(() => {
+        setIsLoading(false);
+      }, 3000); // 3 seconds
 
-    return () => clearTimeout(timer);
-  }, []);
+      return () => clearTimeout(timer);
+    } else {
+        setIsLoading(false);
+    }
+  }, [pathname]);
 
 
   return (
@@ -53,46 +56,42 @@ export default function RootLayout({
       </head>
       <body className={cn('font-body antialiased')}>
         <AnimatePresence mode="wait">
-           {isLoading && pathname === '/' ? (
-            <SplashScreen />
-          ) : null}
+           {isLoading && pathname === '/' ? <SplashScreen /> : null}
         </AnimatePresence>
 
-        {!isLoading && pathname === '/' && children}
-        
-        {!isLoading && pathname !== '/' && (
-            <>
-              <div id="background-container" className="fixed inset-0 z-[-1]">
-                <Image
-                  src="https://i.imgur.com/A0zlq8x.png"
-                  alt="Fundo natural com plantas"
-                  fill
-                  className="object-cover"
-                  data-ai-hint="natural plants background"
-                />
-                <div className="absolute inset-0 bg-background/80" />
-              </div>
-              <MotionConfig reducedMotion="user">
-                <div className="relative flex min-h-screen flex-col">
-                  <Header />
-                  <main className="flex-1">
-                      <AnimatePresence mode="wait">
-                          <motion.div
-                              key={pathname}
-                              initial={{ opacity: 0, y: 20 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: -20 }}
-                              transition={{ duration: 0.3 }}
-                          >
-                              {children}
-                          </motion.div>
-                      </AnimatePresence>
-                  </main>
+        <MotionConfig reducedMotion="user">
+          <div className="relative flex min-h-screen flex-col">
+            {pathname !== '/' && (
+              <>
+                <div id="background-container" className="fixed inset-0 z-[-1]">
+                  <Image
+                    src="https://i.imgur.com/A0zlq8x.png"
+                    alt="Fundo natural com plantas"
+                    fill
+                    className="object-cover"
+                    data-ai-hint="natural plants background"
+                  />
+                  <div className="absolute inset-0 bg-background/80" />
                 </div>
-                <Toaster />
-              </MotionConfig>
-            </>
-        )}
+                <Header />
+              </>
+            )}
+            <main className="flex-1">
+                <AnimatePresence mode="wait">
+                    <motion.div
+                        key={pathname}
+                        initial={{ opacity: 0, y: pathname === '/' ? 0 : 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: pathname === '/' ? 0 : -20 }}
+                        transition={{ duration: 0.3 }}
+                    >
+                        {children}
+                    </motion.div>
+                </AnimatePresence>
+            </main>
+          </div>
+          <Toaster />
+        </MotionConfig>
       </body>
     </html>
   );
