@@ -78,23 +78,25 @@ export default function Home() {
 
   return (
     <div className="container mx-auto px-4 pb-8 sm:px-6 lg:px-8">
-      <header className="text-center pb-8 mb-12">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-          Método Natural Anti-Acne
-        </h1>
-        <div className="h-6 text-center">
-            <AnimatePresence mode="wait">
-                <motion.p
-                    key={currentPhraseIndex}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.7, ease: 'easeInOut' }}
-                    className="text-foreground/70 italic text-lg"
-                >
-                    {motivationalPhrases[currentPhraseIndex]}
-                </motion.p>
-            </AnimatePresence>
+      <header className="text-center mb-12">
+        <div className="pt-8">
+            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            Método Natural Anti-Acne
+            </h1>
+            <div className="h-6 text-center">
+                <AnimatePresence mode="wait">
+                    <motion.p
+                        key={currentPhraseIndex}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.7, ease: 'easeInOut' }}
+                        className="text-foreground/70 italic text-lg"
+                    >
+                        {motivationalPhrases[currentPhraseIndex]}
+                    </motion.p>
+                </AnimatePresence>
+            </div>
         </div>
       </header>
       
@@ -114,20 +116,11 @@ export default function Home() {
                           Começar Desafio Final <ArrowRight className="ml-2"/>
                       </Button>
                   </div>
-                  <div className="relative w-full md:w-1/3 h-48 md:h-full min-h-[150px]">
-                       <Image 
-                        src="https://i.imgur.com/kF2Cj6h.png" 
-                        alt="Mulher feliz com pele saudável"
-                        fill
-                        className="object-cover"
-                        data-ai-hint="celebration woman"
-                      />
-                  </div>
               </div>
             </Link>
           </Card>
       )}
-
+      
       <p className="text-center text-lg text-foreground/80 mb-4 sm:text-lg">
         Escolha seu módulo e comece sua transformação
       </p>
