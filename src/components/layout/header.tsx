@@ -49,9 +49,6 @@ export function Header() {
         <div className="flex items-center flex-1">
             <Link href="/home" className="mr-6 flex items-center space-x-2">
                 <Logo />
-                <span className="hidden font-bold sm:inline-block font-headline">
-                Pele Livre
-                </span>
             </Link>
             <nav className="hidden md:flex items-center gap-6 text-sm">
                 {navLinks.map((link) => (
