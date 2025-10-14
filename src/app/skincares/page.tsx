@@ -39,7 +39,7 @@ const videos = [
   },
   {
     embedUrl: 'https://www.youtube.com/embed/o_H-e1Jg-uE?title=0',
-    title: 'Cuidados com a Pele: Produtos Naturais para Acne',
+    title: 'NÃO COMPRE seus produtos de skincare ANTES de ver esse vídeo',
     description: 'Um guia completo de ingredientes naturais para tratar a acne e clarear manchas.'
   },
   {
