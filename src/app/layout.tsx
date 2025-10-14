@@ -53,9 +53,13 @@ export default function RootLayout({
       </head>
       <body className={cn('font-body antialiased')}>
         <AnimatePresence mode="wait">
-           {isLoading ? (
-            <SplashScreen />
-          ) : (
+           {isLoading || pathname === '/' ? (
+            <>{isLoading && <SplashScreen />}</>
+          ) : null}
+          {isLoading && pathname === '/' ? null : children}
+        </AnimatePresence>
+
+        {!isLoading && pathname !== '/' && (
             <>
               <div id="background-container" className="fixed inset-0 z-[-1]">
                 <Image
@@ -87,8 +91,10 @@ export default function RootLayout({
                 <Toaster />
               </MotionConfig>
             </>
-          )}
-        </AnimatePresence>
+        )}
+        
+        {pathname === '/' && !isLoading && children}
+
       </body>
     </html>
   );
