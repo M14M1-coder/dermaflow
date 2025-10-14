@@ -49,7 +49,7 @@ const videos = [
   },
   {
     embedUrl: 'https://www.youtube.com/embed/J_3-Qi2a_60?title=0',
-    title: 'Como Cuidar da Pele com Acne',
+    title: 'Skin care da manhã RÁPIDO E FÁCIL PARA O DIA A DIA ',
     description: 'Um guia completo para cuidar da sua pele acneica de forma natural e eficaz.'
   }
 ];
