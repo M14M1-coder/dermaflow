@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -117,7 +116,7 @@ export default function Home() {
           </Card>
       )}
 
-      <p className="text-center text-lg text-foreground/80 mb-8 sm:text-lg">
+      <p className="text-center text-lg text-foreground/80 mb-4 sm:text-lg">
         Escolha seu módulo e comece sua transformação
       </p>
 
