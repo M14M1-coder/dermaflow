@@ -28,9 +28,9 @@ const videos = [
     description: 'Descubra produtos que fizeram a diferença e podem ajudar na sua jornada para uma pele livre.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/wS6j6aVef1Y?title=0',
-    title: 'Rotina de Skincare Natural para Pele Oleosa',
-    description: 'Controle a oleosidade e a acne com ingredientes que você tem em casa.'
+    embedUrl: 'https://player.vimeo.com/video/1127345933?title=0',
+    title: 'Cuidados Essenciais para Pele Oleosa',
+    description: 'Dicas práticas para uma rotina de cuidados faciais noturna com produtos naturais.'
   },
   {
     embedUrl: 'https://www.youtube.com/embed/Qj5aG3y0_ac?title=0',
