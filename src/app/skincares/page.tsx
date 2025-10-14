@@ -33,9 +33,9 @@ const videos = [
     description: 'Dicas práticas para uma rotina de cuidados faciais noturna com produtos naturais.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/Qj5aG3y0_ac?title=0',
+    embedUrl: 'https://player.vimeo.com/video/1127346870?title=0',
     title: 'Como Fazer Máscaras Caseiras para Acne',
-    description: 'Aprenda 3 receitas de máscaras naturais e potentes para secar espinhas.'
+    description: 'Aprenda receitas de máscaras naturais e potentes para secar espinhas.'
   },
   {
     embedUrl: 'https://www.youtube.com/embed/o_H-e1Jg-uE?title=0',
