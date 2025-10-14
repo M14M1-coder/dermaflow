@@ -18,7 +18,7 @@ const videos = [
     description: 'Descubra passos fundamentais para manter sua pele saudável e radiante no dia a dia.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/YgUu5df-jC0?title=0',
+    embedUrl: 'https://player.vimeo.com/video/1127343611?title=0',
     title: 'Rotina de Skincare para Pele Oleosa e com Acne',
     description: 'Comece com o pé direito! Uma rotina simples e poderosa para iniciantes no combate à acne.'
   },
