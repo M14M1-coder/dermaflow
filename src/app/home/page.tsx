@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -78,11 +77,11 @@ export default function Home() {
 
   return (
     <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
-      <header className="text-center mb-8">
+      <header className="text-center">
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
           Método Natural Anti-Acne
         </h1>
-         <div className="h-6 text-center">
+        <div className="h-6 text-center">
             <AnimatePresence mode="wait">
                 <motion.p
                     key={currentPhraseIndex}
@@ -117,7 +116,7 @@ export default function Home() {
           </Card>
       )}
 
-      <p className="text-center text-base sm:text-lg text-foreground/80 max-w-2xl mx-auto mb-8">
+      <p className="text-center text-lg text-foreground/80 max-w-2xl mx-auto mt-4 mb-8">
         Escolha seu módulo e comece sua transformação
       </p>
 
