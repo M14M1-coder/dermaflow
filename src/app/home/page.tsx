@@ -117,7 +117,7 @@ export default function Home() {
           </Card>
       )}
 
-      <p className="text-center text-lg text-foreground/80 max-w-2xl mx-auto mb-8">
+      <p className="text-center text-base sm:text-lg text-foreground/80 max-w-2xl mx-auto mb-8">
         Escolha seu módulo e comece sua transformação
       </p>
 
