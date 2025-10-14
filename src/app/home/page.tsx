@@ -78,7 +78,7 @@ export default function Home() {
 
   return (
     <div className="container mx-auto px-4 pb-8 sm:px-6 lg:px-8">
-      <header className="text-center mb-12">
+      <header className="text-center pb-8 mb-12">
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
           Método Natural Anti-Acne
         </h1>
@@ -99,19 +99,30 @@ export default function Home() {
       </header>
       
       {isClient && allModulesCompleted && (
-          <Card className="mb-8 bg-gradient-to-br from-primary/80 to-secondary/80 text-primary-foreground border-2 border-primary shadow-2xl transform hover:scale-[1.02] transition-transform duration-300">
+          <Card className="mb-8 bg-gradient-to-br from-primary/80 to-secondary/80 text-primary-foreground border-2 border-primary shadow-2xl transform hover:scale-[1.02] transition-transform duration-300 overflow-hidden">
             <Link href="/final-challenge">
-              <div className="flex flex-col md:flex-row items-center justify-between p-6">
-                  <div className="flex items-center gap-4 mb-4 md:mb-0">
-                      <PartyPopper className="h-10 w-10" />
-                      <div>
-                          <CardTitle className="text-2xl">Parabéns! Você completou a jornada!</CardTitle>
-                          <CardDescription className="text-primary-foreground/90">O Último Desafio: 30 dias para transformar sua pele!</CardDescription>
+              <div className="flex flex-col md:flex-row items-center">
+                  <div className="p-6 flex-1">
+                      <div className="flex items-center gap-4 mb-4">
+                          <PartyPopper className="h-10 w-10" />
+                          <div>
+                              <CardTitle className="text-2xl">Parabéns! Você completou a jornada!</CardTitle>
+                              <CardDescription className="text-primary-foreground/90">O Último Desafio: 30 dias para transformar sua pele!</CardDescription>
+                          </div>
                       </div>
+                      <Button variant="secondary" size="lg" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90">
+                          Começar Desafio Final <ArrowRight className="ml-2"/>
+                      </Button>
                   </div>
-                  <Button variant="secondary" size="lg" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90">
-                      Começar Desafio Final <ArrowRight className="ml-2"/>
-                  </Button>
+                  <div className="relative w-full md:w-1/3 h-48 md:h-full min-h-[150px]">
+                       <Image 
+                        src="https://i.imgur.com/kF2Cj6h.png" 
+                        alt="Mulher feliz com pele saudável"
+                        fill
+                        className="object-cover"
+                        data-ai-hint="celebration woman"
+                      />
+                  </div>
               </div>
             </Link>
           </Card>
