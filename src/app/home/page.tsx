@@ -82,7 +82,7 @@ export default function Home() {
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
           Método Natural Anti-Acne
         </h1>
-         <div className="mt-4 h-6 text-center">
+         <div className="h-6 text-center">
             <AnimatePresence mode="wait">
                 <motion.p
                     key={currentPhraseIndex}
