@@ -44,7 +44,7 @@ const videos = [
   },
   {
     embedUrl: 'https://www.youtube.com/embed/6X_g3ag1p-A?title=0',
-    title: 'Rotina de Skincare Natural para Pele Oleosa',
+    title: 'APRENDA como MONTAR uma ROTINA de CUIDADOS com a PELE',
     description: 'Dicas práticas para uma rotina de cuidados faciais noturna com produtos naturais.'
   },
   {
