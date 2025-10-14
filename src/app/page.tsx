@@ -71,7 +71,7 @@ export default function LoginPage() {
         <>
             <div className="absolute inset-0 z-0">
                 <Image
-                    src="https://imgur.com/XROMLPt.png"
+                    src="https://i.imgur.com/Hsvqyui.png"
                     alt="Mulher com pele limpa e natural"
                     fill
                     className="object-cover"
