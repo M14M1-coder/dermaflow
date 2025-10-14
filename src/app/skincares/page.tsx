@@ -29,7 +29,7 @@ const videos = [
   },
   {
     embedUrl: 'https://player.vimeo.com/video/1127345933?title=0',
-    title: 'Cuidados Essenciais para Pele Oleosa',
+    title: 'MINHA ROTINA DE SKIN CARE + PRODUTOS QUE EU USO ✨ Como venci as espinhas',
     description: 'Dicas práticas para uma rotina de cuidados faciais noturna com produtos naturais.'
   },
   {
