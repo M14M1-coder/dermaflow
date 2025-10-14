@@ -48,7 +48,7 @@ const videos = [
     description: 'Dicas práticas para uma rotina de cuidados faciais noturna com produtos naturais.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/J_3-Qi2a_60?title=0',
+    embedUrl: 'https://player.vimeo.com/video/1127349370?title=0',
     title: 'Skin care da manhã RÁPIDO E FÁCIL PARA O DIA A DIA ',
     description: 'Um guia completo para cuidar da sua pele acneica de forma natural e eficaz.'
   }
