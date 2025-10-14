@@ -1,6 +1,5 @@
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Youtube } from 'lucide-react';
+import { Card } from '@/components/ui/card';
 
 const videos = [
   {
@@ -79,10 +78,6 @@ export default function SkincaresPage() {
                 allowFullScreen
               ></iframe>
             </div>
-            <CardHeader>
-              <CardTitle>{video.title}</CardTitle>
-              <CardDescription>{video.description}</CardDescription>
-            </CardHeader>
           </Card>
         ))}
       </div>
