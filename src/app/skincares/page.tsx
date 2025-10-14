@@ -1,5 +1,5 @@
 
-import { Card } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 const videos = [
   {
@@ -78,6 +78,10 @@ export default function SkincaresPage() {
                 allowFullScreen
               ></iframe>
             </div>
+             <CardHeader>
+                <CardTitle>{video.title}</CardTitle>
+                <CardDescription>{video.description}</CardDescription>
+            </CardHeader>
           </Card>
         ))}
       </div>
