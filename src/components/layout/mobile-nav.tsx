@@ -15,6 +15,7 @@ const navLinks = [
     { href: '/progress', label: 'Meu Progresso', icon: TrendingUp },
     { href: '/diary', label: 'Diário da Pele', icon: BookUser },
     { href: '/relax', label: 'Modo Relaxar', icon: Flower },
+    { href: '/about', label: 'Sobre o Aplicativo', icon: Bot },
 ];
 
 export function MobileNav() {
