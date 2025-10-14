@@ -8,14 +8,14 @@ const videos = [
     description: 'Aprenda uma rotina completa para controlar a oleosidade e combater a acne de forma eficaz.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/f8VWaAZvYps?title=0',
+    embedUrl: 'https://player.vimeo.com/video/1127350418?title=0',
     title: 'SKINCARE DA NOITE: O passo a passo da minha rotina de SKIN CARE DA NOITE',
-    description: 'Dicas e produtos para uma rotina de cuidados diários focada em peles com tendência à acne.'
+    description: 'Um guia detalhado com o passo a passo e produtos para uma rotina de cuidados noturnos eficaz.'
   },
   {
     embedUrl: 'https://player.vimeo.com/video/1127342442?title=0',
     title: 'Cuidados Essenciais para a Pele',
-    description: 'Descubra passos fundamentais para manter sua pele saudável e radiante no dia a dia.'
+    description: 'Descubra os passos fundamentais para manter sua pele saudável e radiante no dia a dia.'
   },
   {
     embedUrl: 'https://player.vimeo.com/video/1127343611?title=0',
@@ -25,12 +25,12 @@ const videos = [
   {
     embedUrl: 'https://player.vimeo.com/video/1127344424?title=0',
     title: 'VOCE quer ter a PELE melhor',
-    description: 'Descubra produtos que fizeram a diferença e podem ajudar na sua jornada para uma pele livre.'
+    description: 'Descubra produtos que fizeram a diferença e podem ajudar na sua jornada para uma pele livre de acne.'
   },
   {
     embedUrl: 'https://player.vimeo.com/video/1127345933?title=0',
     title: 'MINHA ROTINA DE SKIN CARE + PRODUTOS QUE EU USO ✨ Como venci as espinhas',
-    description: 'Dicas práticas para uma rotina de cuidados faciais noturna com produtos naturais.'
+    description: 'Conheça uma rotina real e os produtos que ajudaram a vencer as espinhas e conquistar uma pele saudável.'
   },
   {
     embedUrl: 'https://player.vimeo.com/video/1127346870?title=0',
@@ -38,19 +38,19 @@ const videos = [
     description: 'Aprenda o que é realmente essencial para fazer escolhas inteligentes e eficazes na hora de comprar seus produtos.'
   },
   {
-    embedUrl: 'https://player.vimeo.com/video/1127349576',
+    embedUrl: 'https://player.vimeo.com/video/1127349576?title=0',
     title: 'Quando começar a fazer skincare (cuidados com a pele)?',
-    description: 'Um guia completo de ingredientes naturais para tratar a acne e clarear manchas.'
+    description: 'Descubra a idade e os momentos certos para iniciar uma rotina de cuidados com a pele e garantir um futuro radiante.'
   },
   {
     embedUrl: 'https://player.vimeo.com/video/1127348557?title=0',
     title: 'APRENDA como MONTAR uma ROTINA de CUIDADOS com a PELE',
-    description: 'Dicas práticas para uma rotina de cuidados faciais noturna com produtos naturais.'
+    description: 'Um guia completo para você montar uma rotina de skincare personalizada e que realmente funciona para você.'
   },
   {
     embedUrl: 'https://player.vimeo.com/video/1127349370?title=0',
     title: 'Skin care da manhã RÁPIDO E FÁCIL PARA O DIA A DIA ',
-    description: 'Um guia completo para cuidar da sua pele acneica de forma natural e eficaz.'
+    description: 'Uma rotina de skincare matinal, rápida e eficiente, para quem tem uma vida agitada mas não abre mão de se cuidar.'
   }
 ];
 
