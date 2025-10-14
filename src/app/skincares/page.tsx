@@ -3,52 +3,52 @@ import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/ca
 
 const videos = [
   {
-    embedUrl: 'https://player.vimeo.com/video/1127339690',
+    embedUrl: 'https://player.vimeo.com/video/1127339690?title=0',
     title: 'Rotina de skincare para pele com acne',
     description: 'Aprenda uma rotina completa para controlar a oleosidade e combater a acne de forma eficaz.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/f8VWaAZvYps',
+    embedUrl: 'https://www.youtube.com/embed/f8VWaAZvYps?title=0',
     title: 'Minha Rotina de Skincare para o Controle da Acne',
     description: 'Dicas e produtos para uma rotina de cuidados diários focada em peles com tendência à acne.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/w3HYb3LpS_o',
+    embedUrl: 'https://www.youtube.com/embed/w3HYb3LpS_o?title=0',
     title: 'Rotina de Skincare para Manter a Acne Controlada',
     description: 'Um guia com passos essenciais para tratar a acne e manter a pele saudável e equilibrada.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/YgUu5df-jC0',
+    embedUrl: 'https://www.youtube.com/embed/YgUu5df-jC0?title=0',
     title: 'Rotina de Skincare para Pele Oleosa e com Acne',
     description: 'Comece com o pé direito! Uma rotina simples e poderosa para iniciantes no combate à acne.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/qK2P3-b-3Lw',
+    embedUrl: 'https://www.youtube.com/embed/qK2P3-b-3Lw?title=0',
     title: 'OBRIGATÓRIO para tratamento da ACNE',
     description: 'Descubra produtos que fizeram a diferença e podem ajudar na sua jornada para uma pele livre.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/wS6j6aVef1Y',
+    embedUrl: 'https://www.youtube.com/embed/wS6j6aVef1Y?title=0',
     title: 'Rotina de Skincare Natural para Pele Oleosa',
     description: 'Controle a oleosidade e a acne com ingredientes que você tem em casa.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/Qj5aG3y0_ac',
+    embedUrl: 'https://www.youtube.com/embed/Qj5aG3y0_ac?title=0',
     title: 'Como Fazer Máscaras Caseiras para Acne',
     description: 'Aprenda 3 receitas de máscaras naturais e potentes para secar espinhas.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/o_H-e1Jg-uE',
+    embedUrl: 'https://www.youtube.com/embed/o_H-e1Jg-uE?title=0',
     title: 'Cuidados com a Pele: Produtos Naturais para Acne',
     description: 'Um guia completo de ingredientes naturais para tratar a acne e clarear manchas.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/6X_g3ag1p-A',
+    embedUrl: 'https://www.youtube.com/embed/6X_g3ag1p-A?title=0',
     title: 'Rotina de Skincare Natural para Pele Oleosa',
     description: 'Dicas práticas para uma rotina de cuidados faciais noturna com produtos naturais.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/J_3-Qi2a_60',
+    embedUrl: 'https://www.youtube.com/embed/J_3-Qi2a_60?title=0',
     title: 'Como Cuidar da Pele com Acne',
     description: 'Um guia completo para cuidar da sua pele acneica de forma natural e eficaz.'
   }
