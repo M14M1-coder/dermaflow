@@ -39,7 +39,7 @@ const videos = [
   },
   {
     embedUrl: 'https://www.youtube.com/embed/o_H-e1Jg-uE?title=0',
-    title: 'NÃO COMPRE seus produtos de skincare ANTES de ver esse vídeo',
+    title: 'Quando começar a fazer skincare (cuidados com a pele)?',
     description: 'Um guia completo de ingredientes naturais para tratar a acne e clarear manchas.'
   },
   {
