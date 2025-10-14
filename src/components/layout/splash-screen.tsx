@@ -13,6 +13,7 @@ interface SplashScreenProps {
 
 export function SplashScreen({ useBlueDrops = false }: SplashScreenProps) {
     const imageUrl = useBlueDrops ? 'https://i.imgur.com/NdcB1j2.png' : 'https://i.imgur.com/Pg2FACD.png';
+    const imageHint = useBlueDrops ? 'blue water drops background' : 'natural plants background';
   
   return (
     <motion.div
@@ -28,7 +29,7 @@ export function SplashScreen({ useBlueDrops = false }: SplashScreenProps) {
           alt="Fundo natural com plantas"
           fill
           className="object-cover"
-          data-ai-hint="natural plants background"
+          data-ai-hint={imageHint}
           priority
         />
         <div className={cn(
