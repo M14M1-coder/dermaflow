@@ -69,7 +69,7 @@ export default function LoginPage() {
         <Card className="relative z-10 w-full max-w-xs overflow-hidden border-2 border-black/80 shadow-[0_0_25px_5px_hsl(var(--ring)/0.6)]">
              <div className="absolute inset-0 z-0">
                 <Image
-                    src="https://i.imgur.com/EHcCJAU.png"
+                    src="https://imgur.com/EHcCJAU"
                     alt="Fundo do card de login com elementos naturais"
                     fill
                     className="object-cover"
@@ -77,13 +77,13 @@ export default function LoginPage() {
                 />
                 <div className="absolute inset-0 bg-black/60" />
             </div>
-             <div className="relative z-10 flex flex-col items-center p-6 text-primary-foreground">
-                <Logo width={100} height={100} className="mb-4" />
-                <CardHeader className="items-center text-center">
+             <div className="relative z-10 flex flex-col items-center p-4 text-primary-foreground">
+                <Logo width={100} height={100} className="mb-2" />
+                <CardHeader className="items-center text-center p-4">
                     <CardTitle className="text-primary-foreground">Seja bem-vindo (a)</CardTitle>
                     <CardDescription className="text-primary-foreground/80">Acesse sua conta para continuar sua jornada.</CardDescription>
                 </CardHeader>
-                <CardContent className="w-full">
+                <CardContent className="w-full pt-0">
                     <form onSubmit={handleLogin} className="space-y-4">
                         <div className="space-y-2">
                         <Label htmlFor="username">Nome de usuário</Label>
