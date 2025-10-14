@@ -23,7 +23,7 @@ const videos = [
     description: 'Comece com o pé direito! Uma rotina simples e poderosa para iniciantes no combate à acne.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/qK2P3-b-3Lw?title=0',
+    embedUrl: 'https://player.vimeo.com/video/1127344424?title=0',
     title: 'OBRIGATÓRIO para tratamento da ACNE',
     description: 'Descubra produtos que fizeram a diferença e podem ajudar na sua jornada para uma pele livre.'
   },
