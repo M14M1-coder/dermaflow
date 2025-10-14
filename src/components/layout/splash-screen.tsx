@@ -12,8 +12,8 @@ interface SplashScreenProps {
 
 
 export function SplashScreen({ useBlueDrops = false }: SplashScreenProps) {
-    const imageUrl = useBlueDrops ? 'https://i.imgur.com/NdcB1j2.png' : 'https://i.imgur.com/Pg2FACD.png';
-    const imageHint = useBlueDrops ? 'blue water drops background' : 'natural plants background';
+    const imageUrl = useBlueDrops ? 'https://i.imgur.com/Pg2FACD.png' : 'https://i.imgur.com/Pg2FACD.png';
+    const imageHint = useBlueDrops ? 'natural plants background' : 'natural plants background';
   
   return (
     <motion.div
@@ -33,8 +33,8 @@ export function SplashScreen({ useBlueDrops = false }: SplashScreenProps) {
           priority
         />
         <div className={cn(
-          useBlueDrops ? "bg-background/50" : "bg-background/80",
-          "absolute inset-0 backdrop-blur-sm"
+          "absolute inset-0 backdrop-blur-sm",
+          useBlueDrops ? "bg-background/50" : "bg-background/80"
         )} />
       </div>
       <div className="relative z-10">
