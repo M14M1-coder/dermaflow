@@ -36,7 +36,7 @@ export function MobileNav() {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <Button variant="ghost" size="icon" className="md:hidden">
-          <Menu className="h-6 w-6" />
+          <Menu className="h-7 w-7" />
           <span className="sr-only">Abrir menu</span>
         </Button>
       </SheetTrigger>
