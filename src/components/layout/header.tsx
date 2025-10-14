@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookUser, Home, TrendingUp, Flower } from 'lucide-react';
+import { BookUser, Home, TrendingUp, Flower, Bot } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { MobileNav } from './mobile-nav';
 import { Button } from '../ui/button';
@@ -14,6 +14,7 @@ const navLinks = [
   { href: '/home', label: 'Início', icon: Home },
   { href: '/diary', label: 'Diário da Pele', icon: BookUser },
   { href: '/relax', label: 'Modo Relaxar', icon: Flower },
+  { href: '/about', label: 'Sobre o Aplicativo', icon: Bot },
 ];
 
 export function Header() {
