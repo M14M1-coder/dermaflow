@@ -65,55 +65,68 @@ export default function LoginPage() {
             />
             <div className="absolute inset-0 bg-black/50" />
         </div>
-        <Card className="relative z-10 w-full max-w-sm bg-card/90 backdrop-blur-sm border-2 border-black p-6">
-             <CardHeader className="text-center items-center">
+        <Card className="relative z-10 w-full max-w-sm border-2 border-black overflow-hidden">
+             <div className="absolute inset-0 z-0">
+                <Image
+                    src="https://i.imgur.com/V6Fooco.png"
+                    alt="Fundo do card de login com elementos naturais"
+                    fill
+                    className="object-cover"
+                    data-ai-hint="natural elements background"
+                />
+                <div className="absolute inset-0 bg-black/60" />
+            </div>
+             <div className="relative z-10 p-6 flex flex-col items-center text-primary-foreground">
                 <Logo width={100} height={100} className="mb-4" />
-                <CardTitle>Seja bem-vindo (a)</CardTitle>
-                <CardDescription>Acesse sua conta para continuar sua jornada.</CardDescription>
-            </CardHeader>
-            <CardContent className="w-full">
-                <form onSubmit={handleLogin} className="space-y-4">
-                    <div className="space-y-2">
-                    <Label htmlFor="username">Nome de usuário</Label>
-                    <Input
-                        id="username"
-                        type="text"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        required
-                    />
-                    </div>
-                    <div className="space-y-2">
-                    <Label htmlFor="password">Senha</Label>
-                    <div className="relative">
+                <CardHeader className="text-center items-center">
+                    <CardTitle className="text-primary-foreground">Seja bem-vindo (a)</CardTitle>
+                    <CardDescription className="text-primary-foreground/80">Acesse sua conta para continuar sua jornada.</CardDescription>
+                </CardHeader>
+                <CardContent className="w-full">
+                    <form onSubmit={handleLogin} className="space-y-4">
+                        <div className="space-y-2">
+                        <Label htmlFor="username">Nome de usuário</Label>
                         <Input
-                        id="password"
-                        type={showPassword ? 'text' : 'password'}
-                        value={password}
-                        onChange={handlePasswordChange}
-                        required
-                        className={cn({
-                            'border-destructive animate-shake': passwordStatus === 'error',
-                            'border-primary': passwordStatus === 'success',
-                        })}
+                            id="username"
+                            type="text"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            required
+                            className="bg-background/20 text-primary-foreground border-white/30 placeholder:text-primary-foreground/60"
                         />
-                        <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7"
-                        onClick={() => setShowPassword(!showPassword)}
-                        >
-                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                        <span className="sr-only">{showPassword ? 'Esconder senha' : 'Mostrar senha'}</span>
+                        </div>
+                        <div className="space-y-2">
+                        <Label htmlFor="password">Senha</Label>
+                        <div className="relative">
+                            <Input
+                            id="password"
+                            type={showPassword ? 'text' : 'password'}
+                            value={password}
+                            onChange={handlePasswordChange}
+                            required
+                            className={cn('bg-background/20 text-primary-foreground border-white/30 placeholder:text-primary-foreground/60', {
+                                'border-destructive animate-shake': passwordStatus === 'error',
+                                'border-primary': passwordStatus === 'success',
+                            })}
+                            />
+                            <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 text-primary-foreground hover:bg-transparent"
+                            onClick={() => setShowPassword(!showPassword)}
+                            >
+                            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                            <span className="sr-only">{showPassword ? 'Esconder senha' : 'Mostrar senha'}</span>
+                            </Button>
+                        </div>
+                        </div>
+                        <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+                        Entrar
                         </Button>
-                    </div>
-                    </div>
-                    <Button type="submit" className="w-full">
-                    Entrar
-                    </Button>
-                </form>
-            </CardContent>
+                    </form>
+                </CardContent>
+            </div>
         </Card>
     </div>
   );
