@@ -9,7 +9,7 @@ const videos = [
   },
   {
     embedUrl: 'https://www.youtube.com/embed/f8VWaAZvYps?title=0',
-    title: 'Minha Rotina de Skincare para o Controle da Acne',
+    title: 'SKINCARE DA NOITE: O passo a passo da minha rotina de SKIN CARE DA NOITE',
     description: 'Dicas e produtos para uma rotina de cuidados diários focada em peles com tendência à acne.'
   },
   {
