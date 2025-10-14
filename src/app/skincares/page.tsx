@@ -24,7 +24,7 @@ const videos = [
   },
   {
     embedUrl: 'https://player.vimeo.com/video/1127344424?title=0',
-    title: 'OBRIGATÓRIO para tratamento da ACNE',
+    title: 'VOCE quer ter a PELE melhor',
     description: 'Descubra produtos que fizeram a diferença e podem ajudar na sua jornada para uma pele livre.'
   },
   {
