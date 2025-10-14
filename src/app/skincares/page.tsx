@@ -13,9 +13,9 @@ const videos = [
     description: 'Dicas e produtos para uma rotina de cuidados diários focada em peles com tendência à acne.'
   },
   {
-    embedUrl: 'https://www.youtube.com/embed/w3HYb3LpS_o?title=0',
-    title: 'Rotina de Skincare para Manter a Acne Controlada',
-    description: 'Um guia com passos essenciais para tratar a acne e manter a pele saudável e equilibrada.'
+    embedUrl: 'https://player.vimeo.com/video/1127342442?title=0',
+    title: 'Cuidados Essenciais para a Pele',
+    description: 'Descubra passos fundamentais para manter sua pele saudável e radiante no dia a dia.'
   },
   {
     embedUrl: 'https://www.youtube.com/embed/YgUu5df-jC0?title=0',
