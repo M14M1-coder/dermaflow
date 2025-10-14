@@ -19,9 +19,9 @@ const relaxingPhrases = [
 ];
 
 const sounds = [
-  { id: 'nature', name: 'Natureza', icon: Wind, url: 'https://cdn.pixabay.com/download/audio/2022/08/14/audio_33b6323146.mp3' },
-  { id: 'rain', name: 'Chuva', icon: Droplets, url: 'https://cdn.pixabay.com/download/audio/2022/10/18/audio_b2d24cce31.mp3' },
-  { id: 'water', name: 'Água', icon: Waves, url: 'https://cdn.pixabay.com/download/audio/2022/02/07/audio_a0153a73c3.mp3' },
+  { id: 'nature', name: 'Natureza', icon: Wind, url: 'https://cdn.pixabay.com/audio/2022/08/14/audio_33b6323146.mp3' },
+  { id: 'rain', name: 'Chuva', icon: Droplets, url: 'https://cdn.pixabay.com/audio/2022/10/18/audio_b2d24cce31.mp3' },
+  { id: 'water', name: 'Água', icon: Waves, url: 'https://cdn.pixabay.com/audio/2022/02/07/audio_a0153a73c3.mp3' },
 ];
 
 export default function RelaxPage() {
@@ -37,16 +37,19 @@ export default function RelaxPage() {
 
     return () => clearInterval(interval);
   }, []);
-
+  
   useEffect(() => {
-    if (audioRef.current) {
-        if (isPlaying && currentSound) {
-            audioRef.current.src = currentSound.url;
-            audioRef.current.play().catch(error => console.error("Audio play failed", error));
-            audioRef.current.loop = true;
-        } else {
-            audioRef.current.pause();
+    const audio = audioRef.current;
+    if (audio) {
+      if (isPlaying && currentSound) {
+        if (audio.src !== currentSound.url) {
+            audio.src = currentSound.url;
         }
+        audio.play().catch(error => console.error("Audio play failed:", error));
+        audio.loop = true;
+      } else {
+        audio.pause();
+      }
     }
   }, [isPlaying, currentSound]);
 
@@ -114,7 +117,6 @@ export default function RelaxPage() {
                     size="icon"
                     className="h-16 w-16 rounded-full bg-primary/20 text-primary hover:bg-primary/30"
                     onClick={handlePlayPause}
-                    disabled={!currentSound}
                 >
                     {isPlaying ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
                 </Button>
