@@ -35,7 +35,7 @@ const videos = [
   {
     embedUrl: 'https://player.vimeo.com/video/1127346870?title=0',
     title: 'NÃO COMPRE seus produtos de skincare ANTES de ver esse vídeo',
-    description: 'Aprenda receitas de máscaras naturais e potentes para secar espinhas.'
+    description: 'Aprenda o que é realmente essencial para fazer escolhas inteligentes e eficazes na hora de comprar seus produtos.'
   },
   {
     embedUrl: 'https://www.youtube.com/embed/o_H-e1Jg-uE?title=0',
