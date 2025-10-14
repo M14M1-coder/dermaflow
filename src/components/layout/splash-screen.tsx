@@ -11,7 +11,7 @@ interface SplashScreenProps {
 
 
 export function SplashScreen({ useBlueDrops = false }: SplashScreenProps) {
-    const imageUrl = useBlueDrops ? 'https://i.imgur.com/NdcB1j2.png' : 'https://i.imgur.com/A0zlq8x.png';
+    const imageUrl = useBlueDrops ? 'https://i.imgur.com/NdcB1j2.png' : 'https://i.imgur.com/Pg2FACD.png';
   
   return (
     <motion.div
