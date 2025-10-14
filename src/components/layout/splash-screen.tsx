@@ -5,7 +5,14 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Logo } from './logo';
 
-export function SplashScreen() {
+interface SplashScreenProps {
+  useBlueDrops?: boolean;
+}
+
+
+export function SplashScreen({ useBlueDrops = false }: SplashScreenProps) {
+    const imageUrl = useBlueDrops ? 'https://i.imgur.com/NdcB1j2.png' : 'https://i.imgur.com/A0zlq8x.png';
+  
   return (
     <motion.div
       initial={{ opacity: 1 }}
@@ -16,11 +23,12 @@ export function SplashScreen() {
     >
       <div className="absolute inset-0">
         <Image
-          src="https://i.imgur.com/A0zlq8x.png"
+          src={imageUrl}
           alt="Fundo natural com plantas"
           fill
           className="object-cover"
           data-ai-hint="natural plants background"
+          priority
         />
         <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
       </div>
