@@ -66,7 +66,7 @@ export default function LoginPage() {
             />
             <div className="absolute inset-0 bg-black/50" />
         </div>
-        <Card className="relative z-10 w-full max-w-sm border-2 border-black overflow-hidden">
+        <Card className="relative z-10 w-full max-w-sm overflow-hidden border-2 border-black shadow-2xl shadow-primary/20">
              <div className="absolute inset-0 z-0">
                 <Image
                     src="https://i.imgur.com/EHcCJAU.png"
@@ -77,9 +77,9 @@ export default function LoginPage() {
                 />
                 <div className="absolute inset-0 bg-black/60" />
             </div>
-             <div className="relative z-10 p-6 flex flex-col items-center text-primary-foreground">
+             <div className="relative z-10 flex flex-col items-center p-6 text-primary-foreground">
                 <Logo width={100} height={100} className="mb-4" />
-                <CardHeader className="text-center items-center">
+                <CardHeader className="items-center text-center">
                     <CardTitle className="text-primary-foreground">Seja bem-vindo (a)</CardTitle>
                     <CardDescription className="text-primary-foreground/80">Acesse sua conta para continuar sua jornada.</CardDescription>
                 </CardHeader>
@@ -93,7 +93,7 @@ export default function LoginPage() {
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                             required
-                            className="bg-background/20 text-primary-foreground border-white/30 placeholder:text-primary-foreground/60"
+                            className="border-white/30 bg-background/20 text-primary-foreground placeholder:text-primary-foreground/60"
                         />
                         </div>
                         <div className="space-y-2">
@@ -105,7 +105,7 @@ export default function LoginPage() {
                             value={password}
                             onChange={handlePasswordChange}
                             required
-                            className={cn('bg-background/20 text-primary-foreground border-white/30 placeholder:text-primary-foreground/60', {
+                            className={cn('border-white/30 bg-background/20 text-primary-foreground placeholder:text-primary-foreground/60', {
                                 'border-destructive animate-shake': passwordStatus === 'error',
                                 'border-primary': passwordStatus === 'success',
                             })}
@@ -114,7 +114,7 @@ export default function LoginPage() {
                             type="button"
                             variant="ghost"
                             size="icon"
-                            className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 text-primary-foreground hover:bg-transparent"
+                            className="absolute right-1 top-1/2 h-7 w-7 -translate-y-1/2 text-primary-foreground hover:bg-transparent"
                             onClick={() => setShowPassword(!showPassword)}
                             >
                             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
