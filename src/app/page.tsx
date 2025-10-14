@@ -89,7 +89,7 @@ export default function LoginPage() {
                         className="object-cover"
                         data-ai-hint="natural elements background"
                     />
-                    <div className="absolute inset-0 bg-black/60" />
+                    <div className="absolute inset-0 bg-black/40" />
                 </div>
                  <div className="relative z-10 flex flex-col items-center p-4 text-primary-foreground">
                     <Logo width={100} height={100} className="mb-2" />
