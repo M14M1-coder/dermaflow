@@ -94,7 +94,7 @@ export default function LoginPage() {
                  <div className="relative z-10 flex flex-col items-center p-4 text-primary-foreground">
                     <Logo width={100} height={100} className="mb-2" />
                     <CardHeader className="items-center text-center p-4">
-                        <CardTitle className="text-primary-foreground">Seja bem-vindo (a)</CardTitle>
+                        <CardTitle className="text-primary-foreground">Bem-vindo ao DermaFlow</CardTitle>
                         <CardDescription className="text-primary-foreground/80">Acesse sua conta para continuar sua jornada.</CardDescription>
                     </CardHeader>
                     <CardContent className="w-full pt-0">
