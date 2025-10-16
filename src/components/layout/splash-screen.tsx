@@ -34,7 +34,7 @@ export function SplashScreen({ useBlueDrops = false }: SplashScreenProps) {
         />
         <div className={cn(
           "absolute inset-0 backdrop-blur-sm",
-          useBlueDrops ? "bg-background/10" : "bg-background/80"
+          useBlueDrops ? "bg-background/20" : "bg-background/60"
         )} />
       </div>
       <div className="relative z-10">
