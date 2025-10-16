@@ -12,7 +12,7 @@ interface SplashScreenProps {
 
 
 export function SplashScreen({ useBlueDrops = false }: SplashScreenProps) {
-    const imageUrl = useBlueDrops ? 'https://i.imgur.com/Pg2FACD.png' : 'https://i.imgur.com/Pg2FACD.png';
+    const imageUrl = 'https://i.imgur.com/0VQe1PW.png';
     const imageHint = useBlueDrops ? 'natural plants background' : 'natural plants background';
   
   return (
