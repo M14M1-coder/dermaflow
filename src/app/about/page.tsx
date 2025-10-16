@@ -7,7 +7,7 @@ export default function AboutPage() {
     <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
       <header className="text-center mb-12">
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          Sobre o Pele Livre
+          Sobre o DermaFlow
         </h1>
         <p className="mt-4 text-lg text-foreground/80 max-w-3xl mx-auto">
           Nossa missão é ajudar você a conquistar uma pele saudável e radiante de forma 100% natural, combinando sabedoria ancestral e tecnologia.
@@ -27,7 +27,7 @@ export default function AboutPage() {
             <div>
               <h3 className="font-semibold">Cuidado Integral</h3>
               <p className="text-muted-foreground">
-                O aplicativo Pele Livre vai além dos cuidados superficiais. Nós guiamos você através de uma jornada de autoconhecimento, abordando alimentação, hidratação, bem-estar emocional e rotinas naturais.
+                O aplicativo DermaFlow vai além dos cuidados superficiais. Nós guiamos você através de uma jornada de autoconhecimento, abordando alimentação, hidratação, bem-estar emocional e rotinas naturais.
               </p>
             </div>
           </div>

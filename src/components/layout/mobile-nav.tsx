@@ -48,7 +48,7 @@ export function MobileNav() {
             <SheetDescription className="sr-only">Navegue pelas seções do aplicativo ou saia da sua conta.</SheetDescription>
             <div className="flex items-center gap-2 px-4 py-5 border-b">
                 <Logo />
-                <span className="font-headline text-lg font-bold">Pele Livre</span>
+                <span className="font-headline text-lg font-bold">DermaFlow</span>
             </div>
           <nav className="flex flex-col gap-1 p-4">
             {navLinks.map((link) => {

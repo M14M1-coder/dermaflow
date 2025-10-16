@@ -26,7 +26,7 @@ export function Logo({ className, width = 40, height = 40, ...props }: LogoProps
     >
       <Image
         src="https://i.imgur.com/PjUjvEn.png"
-        alt="Pele Livre Logo"
+        alt="DermaFlow Logo"
         width={width}
         height={height}
         className="object-contain"

@@ -15,7 +15,7 @@ import { SplashScreen } from '@/components/layout/splash-screen';
 // Metadata is not supported in client components, but we can keep it for static analysis
 // or move it to a server component parent if needed.
 // export const metadata: Metadata = {
-//   title: 'Pele Livre – Método Natural Anti-Acne',
+//   title: 'DermaFlow – Método Natural Anti-Acne',
 //   description: 'Elimine acnes de forma 100% natural.',
 //   icons: {
 //     icon: '/favicon.ico',
@@ -46,7 +46,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
-        <title>Pele Livre – Método Natural Anti-Acne</title>
+        <title>DermaFlow – Método Natural Anti-Acne</title>
         <meta name="description" content="Elimine acnes de forma 100% natural." />
         <link rel="icon" href="/favicon.ico" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
